@@ -1,0 +1,10 @@
+bin/
+tmp/
+images/*.pgm
+results/*.csv
+results/*.png
+results/*.txt
+*.o
+.vscode/
+.DS_Store
+__pycache__/
