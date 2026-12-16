@@ -1,0 +1,3 @@
+"program","peak_sampled_threads","process_wall_ms","process_cpu_ms","cpu_over_wall"
+"gcc_auto_8","4","196.249","187.5","0.96"
+"gcc_hinted_8","11","649.982","781.25","1.2"

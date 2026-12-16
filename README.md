@@ -11,7 +11,12 @@ Comparison of **five parallelization approaches** applied to the same image shar
 | 4 | MPI | `src/mpi_sharpen.cpp` |
 | 5 | GCC auto-parallelization | `src/gcc_auto.cpp` |
 
-All versions share the same kernel (`include/common.hpp`), so output is identical and performance is directly comparable. See [docs/TEAM_WORK_DISTRIBUTION.md](docs/TEAM_WORK_DISTRIBUTION.md) for the team split.
+All versions use the same sharpening formula and border policy. The original and
+hinted GCC builds call helpers in [common.hpp](include/common.hpp). The
+[`gcc_rows` variant](src/gcc_auto.cpp) writes the equivalent formula directly
+with two-dimensional indexing so GCC can analyze row independence. It uses a
+GNU C++ extension for runtime-width rows. The verification scripts compare
+outputs pixel by pixel. See [team responsibilities](docs/TEAM_WORK_DISTRIBUTION.md).
 
 ## Kernel
 ```
@@ -42,7 +47,9 @@ bin/sequential images/fhd.pgm out.pgm
 bin/openmp     images/fhd.pgm out.pgm 4
 bin/pthreads   images/fhd.pgm out.pgm 4
 bin/std_thread images/fhd.pgm out.pgm 4
-OMP_NUM_THREADS=4 bin/gcc_auto images/fhd.pgm out.pgm
+bin/gcc_auto_4 images/fhd.pgm out.pgm
+bin/gcc_hinted_4 images/fhd.pgm out.pgm
+bin/gcc_rows_4 images/fhd.pgm out.pgm
 mpirun -np 4 bin/mpi_sharpen images/fhd.pgm out.pgm
 ```
 Each program prints one CSV line: `method,width,height,threads,time_ms` (compute time only; for MPI it includes scatter and gather).
@@ -50,7 +57,41 @@ Each program prints one CSV line: `method,width,height,threads,time_ms` (compute
 Benchmark options: `REPS=10 THREADS="1 2 4" IMAGES="hd 4k" bash scripts/benchmark.sh`
 
 ## GCC auto-parallelization
-Built with `-O3 -ftree-parallelize-loops=N` (default N=4, change with `make gcc_auto GCC_AUTO_N=8`). The compiler report is saved to `results/gcc_autopar_report.txt` and shows which loops GCC did or did not parallelize.
+For a single comparison of sequential, all three GCC variants, OpenMP and
+Pthreads, run these commands in MSYS2 UCRT64 Bash from the project root.
+Replace 8 with the physical core count on your machine.
+
+```bash
+make -j4 sequential tools gcc_auto openmp pthreads
+python3 scripts/benchmark_gcc.py --cores 8 --combined
+python3 scripts/plot_gcc.py --combined
+python3 scripts/check_gcc_simd.py
+```
+
+The [combined results](results/gcc_auto/combined/) include a separate 8K
+vectorization comparison. For process thread counts on Windows, run
+[`scripts/check_gcc_runtime.ps1`](scripts/check_gcc_runtime.ps1) in PowerShell
+with the UCRT64 toolchain on PATH. See the [experiment notes](docs/GCC_AUTO.md).
+
+### Earlier comparisons
+Run the Member 5 experiment independently in Bash (MSYS2 UCRT64 on Windows).
+
+```bash
+make -j4 sequential tools gcc_auto openmp pthreads
+python3 scripts/benchmark_gcc.py --cores 8 --compare openmp pthreads
+python3 scripts/plot_gcc.py
+```
+
+Use your physical core count for `--cores`. The script checks all five builds
+(1, 2, 4, 8, 16) and times only counts within that limit. Omit `--compare openmp pthreads`
+to run just GCC and the baseline. For a single thread count use
+`make gcc_auto GCC_AUTO_THREADS=4`. Each binary reports the **requested** thread count.
+See [Member 5 findings](docs/GCC_AUTO.md) and [compiler reports and timings](results/gcc_auto/).
+
+To compare the original kernel, inner-loop and outer-loop GCC versions together,
+run `python3 scripts/benchmark_gcc.py --cores 8 --rows` after the build above,
+then `python3 scripts/plot_gcc.py --rows`. These results go in
+`results/gcc_auto/rows/`. To build only the outer-loop variant use `make gcc_rows`.
 
 ## Metrics
 - **Speedup** = T_sequential / T_parallel

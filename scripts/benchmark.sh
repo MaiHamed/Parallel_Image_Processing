@@ -57,11 +57,13 @@ for img in $IMAGES; do
     run "$img" pthreads   "$t" bin/pthreads   "$f" "$TMP/o.pgm" "$t"
     run "$img" std_thread "$t" bin/std_thread "$f" "$TMP/o.pgm" "$t"
     # gcc_auto: thread count is fixed at compile time -> one binary per count
-    if [ -x "bin/gcc_auto_$t" ]; then
-      run "$img" gcc_auto "$t" "bin/gcc_auto_$t" "$f" "$TMP/o.pgm"
-    else
-      echo "   (no bin/gcc_auto_$t, skipping; add $t to GCC_AUTO_THREADS and rebuild)"
-    fi
+    for method in gcc_auto gcc_hinted gcc_rows; do
+      if [ -x "bin/${method}_$t" ]; then
+        run "$img" "$method" "$t" "bin/${method}_$t" "$f" "$TMP/o.pgm"
+      else
+        echo "   (no bin/${method}_$t, skipping; add $t to GCC_AUTO_THREADS and rebuild)"
+      fi
+    done
     if [ -x bin/mpi_sharpen ]; then
       run "$img" mpi "$t" mpirun --oversubscribe -np "$t" bin/mpi_sharpen "$f" "$TMP/o.pgm"
     fi
