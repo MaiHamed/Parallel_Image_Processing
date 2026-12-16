@@ -1,0 +1,1616 @@
+
+;; Function sharpen_by_rows (_Z15sharpen_by_rowsPKhPhii, funcdef_no=3287, decl_uid=73370, cgraph_uid=1685, symbol_order=1684)
+
+Trying loop 1 as candidate
+loop 1 is not innermost
+Analyzing # of iterations of loop 1
+  exit condition [2, + , 1](no_overflow) < h_39(D) + -1
+  bounds on difference of bases: 0 ... 2147483644
+  result:
+    # of iterations (unsigned int) h_39(D) + 4294967293, bounded by 2147483644
+src/gcc_auto.cpp:25:6: note:  === vect_analyze_loop_form ===
+src/gcc_auto.cpp:25:6: note:  using as main loop exit: 9 -> 21 [AUX: 0000000000000000]
+src/gcc_auto.cpp:25:6: missed:  not vectorized: unsupported control flow in loop.
+Considering loop 1
+loop NOT innermost
+Creating dr for (*_4)[x_53]
+analyze_innermost: success.
+	base_address: in_36(D) + (sizetype) _3
+	offset from base address: 0
+	constant offset from base address: 1
+	step: 1
+	base alignment: 1
+	base misalignment: 0
+	offset alignment: 256
+	step alignment: 1
+	base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D))
+	Access function 0: {1, +, 1}_2
+	Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+Creating dr for (*_4)[_8]
+analyze_innermost: success.
+	base_address: in_36(D) + (sizetype) _3
+	offset from base address: 0
+	constant offset from base address: 0
+	step: 1
+	base alignment: 1
+	base misalignment: 0
+	offset alignment: 256
+	step alignment: 1
+	base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D))
+	Access function 0: {0, +, 1}<nw>_2
+	Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+Creating dr for (*_4)[_12]
+analyze_innermost: success.
+	base_address: in_36(D) + (sizetype) _3
+	offset from base address: 0
+	constant offset from base address: 2
+	step: 1
+	base alignment: 1
+	base misalignment: 0
+	offset alignment: 256
+	step alignment: 1
+	base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D))
+	Access function 0: {2, +, 1}<nw>_2
+	Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+Creating dr for (*_19)[x_53]
+analyze_innermost: success.
+	base_address: in_36(D) + (sizetype) _18
+	offset from base address: 0
+	constant offset from base address: 1
+	step: 1
+	base alignment: 1
+	base misalignment: 0
+	offset alignment: 256
+	step alignment: 1
+	base_object: MEM[(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *)in_36(D)]
+	Access function 0: {1, +, 1}_2
+	Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+Creating dr for (*_26)[x_53]
+analyze_innermost: success.
+	base_address: in_36(D) + (sizetype) _25
+	offset from base address: 0
+	constant offset from base address: 1
+	step: 1
+	base alignment: 1
+	base misalignment: 0
+	offset alignment: 256
+	step alignment: 1
+	base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D) * 2)
+	Access function 0: {1, +, 1}_2
+	Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+Creating dr for (*_29)[x_53]
+analyze_innermost: success.
+	base_address: out_37(D) + (sizetype) _3
+	offset from base address: 0
+	constant offset from base address: 1
+	step: 1
+	base alignment: 1
+	base misalignment: 0
+	offset alignment: 256
+	step alignment: 1
+	base_object: (*(unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) out_37(D) + (sizetype) w_40(D))
+	Access function 0: {1, +, 1}_2
+	Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+(compute_affine_dependence
+  ref_a: (*_4)[x_53], stmt_a: _5 = (*_4)[x_53];
+  ref_b: (*_4)[_8], stmt_b: _9 = (*_4)[_8];
+(analyze_overlapping_iterations 
+  (chrec_a = {1, +, 1}_2)
+  (chrec_b = {0, +, 1}<nw>_2)
+(analyze_siv_subscript 
+(analyze_subscript_affine_affine 
+  (overlaps_a = [0 + 1 * x_1])
+  (overlaps_b = [1 + 1 * x_1]))
+)
+  (overlap_iterations_a = [0 + 1 * x_1])
+  (overlap_iterations_b = [1 + 1 * x_1]))
+(analyze_overlapping_iterations 
+  (chrec_a = {0B, +, (long long unsigned int) w_40(D)}_1)
+  (chrec_b = {0B, +, (long long unsigned int) w_40(D)}_1)
+  (overlap_iterations_a = [0])
+  (overlap_iterations_b = [0]))
+(analyze_overlapping_iterations 
+  (chrec_a = {0, +, 1}<nw>_2)
+  (chrec_b = {1, +, 1}_2)
+(analyze_siv_subscript 
+(analyze_subscript_affine_affine 
+  (overlaps_a = [1 + 1 * x_1])
+  (overlaps_b = [0 + 1 * x_1]))
+)
+  (overlap_iterations_a = [1 + 1 * x_1])
+  (overlap_iterations_b = [0 + 1 * x_1]))
+(analyze_overlapping_iterations 
+  (chrec_a = {0B, +, (long long unsigned int) w_40(D)}_1)
+  (chrec_b = {0B, +, (long long unsigned int) w_40(D)}_1)
+  (overlap_iterations_a = [0])
+  (overlap_iterations_b = [0]))
+(build_classic_dist_vector
+  dist_vector = (0 1 
+  )
+)
+)
+(compute_affine_dependence
+  ref_a: (*_4)[x_53], stmt_a: _5 = (*_4)[x_53];
+  ref_b: (*_4)[_12], stmt_b: _13 = (*_4)[_12];
+(analyze_overlapping_iterations 
+  (chrec_a = {1, +, 1}_2)
+  (chrec_b = {2, +, 1}<nw>_2)
+(analyze_siv_subscript 
+(analyze_subscript_affine_affine 
+  (overlaps_a = [1 + 1 * x_1])
+  (overlaps_b = [0 + 1 * x_1]))
+)
+  (overlap_iterations_a = [1 + 1 * x_1])
+  (overlap_iterations_b = [0 + 1 * x_1]))
+(analyze_overlapping_iterations 
+  (chrec_a = {0B, +, (long long unsigned int) w_40(D)}_1)
+  (chrec_b = {0B, +, (long long unsigned int) w_40(D)}_1)
+  (overlap_iterations_a = [0])
+  (overlap_iterations_b = [0]))
+(analyze_overlapping_iterations 
+  (chrec_a = {2, +, 1}<nw>_2)
+  (chrec_b = {1, +, 1}_2)
+(analyze_siv_subscript 
+(analyze_subscript_affine_affine 
+  (overlaps_a = [0 + 1 * x_1])
+  (overlaps_b = [1 + 1 * x_1]))
+)
+  (overlap_iterations_a = [0 + 1 * x_1])
+  (overlap_iterations_b = [1 + 1 * x_1]))
+(analyze_overlapping_iterations 
+  (chrec_a = {0B, +, (long long unsigned int) w_40(D)}_1)
+  (chrec_b = {0B, +, (long long unsigned int) w_40(D)}_1)
+  (overlap_iterations_a = [0])
+  (overlap_iterations_b = [0]))
+(build_classic_dist_vector
+  dist_vector = (0 1 
+  )
+)
+)
+(compute_affine_dependence
+  ref_a: (*_4)[x_53], stmt_a: _5 = (*_4)[x_53];
+  ref_b: (*_19)[x_53], stmt_b: _20 = (*_19)[x_53];
+) -> dependence analysis failed
+(compute_affine_dependence
+  ref_a: (*_4)[x_53], stmt_a: _5 = (*_4)[x_53];
+  ref_b: (*_26)[x_53], stmt_b: _27 = (*_26)[x_53];
+) -> dependence analysis failed
+(compute_affine_dependence
+  ref_a: (*_4)[x_53], stmt_a: _5 = (*_4)[x_53];
+  ref_b: (*_29)[x_53], stmt_b: (*_29)[x_53] = _45;
+) -> no dependence
+(compute_affine_dependence
+  ref_a: (*_4)[_8], stmt_a: _9 = (*_4)[_8];
+  ref_b: (*_4)[_12], stmt_b: _13 = (*_4)[_12];
+(analyze_overlapping_iterations 
+  (chrec_a = {0, +, 1}<nw>_2)
+  (chrec_b = {2, +, 1}<nw>_2)
+(analyze_siv_subscript 
+(analyze_subscript_affine_affine 
+  (overlaps_a = [2 + 1 * x_1])
+  (overlaps_b = [0 + 1 * x_1]))
+)
+  (overlap_iterations_a = [2 + 1 * x_1])
+  (overlap_iterations_b = [0 + 1 * x_1]))
+(analyze_overlapping_iterations 
+  (chrec_a = {0B, +, (long long unsigned int) w_40(D)}_1)
+  (chrec_b = {0B, +, (long long unsigned int) w_40(D)}_1)
+  (overlap_iterations_a = [0])
+  (overlap_iterations_b = [0]))
+(analyze_overlapping_iterations 
+  (chrec_a = {2, +, 1}<nw>_2)
+  (chrec_b = {0, +, 1}<nw>_2)
+(analyze_siv_subscript 
+(analyze_subscript_affine_affine 
+  (overlaps_a = [0 + 1 * x_1])
+  (overlaps_b = [2 + 1 * x_1]))
+)
+  (overlap_iterations_a = [0 + 1 * x_1])
+  (overlap_iterations_b = [2 + 1 * x_1]))
+(analyze_overlapping_iterations 
+  (chrec_a = {0B, +, (long long unsigned int) w_40(D)}_1)
+  (chrec_b = {0B, +, (long long unsigned int) w_40(D)}_1)
+  (overlap_iterations_a = [0])
+  (overlap_iterations_b = [0]))
+(build_classic_dist_vector
+  dist_vector = (0 2 
+  )
+)
+)
+(compute_affine_dependence
+  ref_a: (*_4)[_8], stmt_a: _9 = (*_4)[_8];
+  ref_b: (*_19)[x_53], stmt_b: _20 = (*_19)[x_53];
+) -> dependence analysis failed
+(compute_affine_dependence
+  ref_a: (*_4)[_8], stmt_a: _9 = (*_4)[_8];
+  ref_b: (*_26)[x_53], stmt_b: _27 = (*_26)[x_53];
+) -> dependence analysis failed
+(compute_affine_dependence
+  ref_a: (*_4)[_8], stmt_a: _9 = (*_4)[_8];
+  ref_b: (*_29)[x_53], stmt_b: (*_29)[x_53] = _45;
+) -> no dependence
+(compute_affine_dependence
+  ref_a: (*_4)[_12], stmt_a: _13 = (*_4)[_12];
+  ref_b: (*_19)[x_53], stmt_b: _20 = (*_19)[x_53];
+) -> dependence analysis failed
+(compute_affine_dependence
+  ref_a: (*_4)[_12], stmt_a: _13 = (*_4)[_12];
+  ref_b: (*_26)[x_53], stmt_b: _27 = (*_26)[x_53];
+) -> dependence analysis failed
+(compute_affine_dependence
+  ref_a: (*_4)[_12], stmt_a: _13 = (*_4)[_12];
+  ref_b: (*_29)[x_53], stmt_b: (*_29)[x_53] = _45;
+) -> no dependence
+(compute_affine_dependence
+  ref_a: (*_19)[x_53], stmt_a: _20 = (*_19)[x_53];
+  ref_b: (*_26)[x_53], stmt_b: _27 = (*_26)[x_53];
+) -> dependence analysis failed
+(compute_affine_dependence
+  ref_a: (*_19)[x_53], stmt_a: _20 = (*_19)[x_53];
+  ref_b: (*_29)[x_53], stmt_b: (*_29)[x_53] = _45;
+) -> no dependence
+(compute_affine_dependence
+  ref_a: (*_26)[x_53], stmt_a: _27 = (*_26)[x_53];
+  ref_b: (*_29)[x_53], stmt_b: (*_29)[x_53] = _45;
+) -> no dependence
+(compute_affine_dependence
+  ref_a: (*_4)[x_53], stmt_a: _5 = (*_4)[x_53];
+  ref_b: (*_4)[x_53], stmt_b: _5 = (*_4)[x_53];
+(analyze_overlapping_iterations 
+  (chrec_a = {1, +, 1}_2)
+  (chrec_b = {1, +, 1}_2)
+  (overlap_iterations_a = [0])
+  (overlap_iterations_b = [0]))
+(analyze_overlapping_iterations 
+  (chrec_a = {0B, +, (long long unsigned int) w_40(D)}_1)
+  (chrec_b = {0B, +, (long long unsigned int) w_40(D)}_1)
+  (overlap_iterations_a = [0])
+  (overlap_iterations_b = [0]))
+(build_classic_dist_vector
+  dist_vector = (0 0 
+  )
+)
+)
+(compute_affine_dependence
+  ref_a: (*_4)[_8], stmt_a: _9 = (*_4)[_8];
+  ref_b: (*_4)[_8], stmt_b: _9 = (*_4)[_8];
+(analyze_overlapping_iterations 
+  (chrec_a = {0, +, 1}<nw>_2)
+  (chrec_b = {0, +, 1}<nw>_2)
+  (overlap_iterations_a = [0])
+  (overlap_iterations_b = [0]))
+(analyze_overlapping_iterations 
+  (chrec_a = {0B, +, (long long unsigned int) w_40(D)}_1)
+  (chrec_b = {0B, +, (long long unsigned int) w_40(D)}_1)
+  (overlap_iterations_a = [0])
+  (overlap_iterations_b = [0]))
+(build_classic_dist_vector
+  dist_vector = (0 0 
+  )
+)
+)
+(compute_affine_dependence
+  ref_a: (*_4)[_12], stmt_a: _13 = (*_4)[_12];
+  ref_b: (*_4)[_12], stmt_b: _13 = (*_4)[_12];
+(analyze_overlapping_iterations 
+  (chrec_a = {2, +, 1}<nw>_2)
+  (chrec_b = {2, +, 1}<nw>_2)
+  (overlap_iterations_a = [0])
+  (overlap_iterations_b = [0]))
+(analyze_overlapping_iterations 
+  (chrec_a = {0B, +, (long long unsigned int) w_40(D)}_1)
+  (chrec_b = {0B, +, (long long unsigned int) w_40(D)}_1)
+  (overlap_iterations_a = [0])
+  (overlap_iterations_b = [0]))
+(build_classic_dist_vector
+  dist_vector = (0 0 
+  )
+)
+)
+(compute_affine_dependence
+  ref_a: (*_19)[x_53], stmt_a: _20 = (*_19)[x_53];
+  ref_b: (*_19)[x_53], stmt_b: _20 = (*_19)[x_53];
+(analyze_overlapping_iterations 
+  (chrec_a = {1, +, 1}_2)
+  (chrec_b = {1, +, 1}_2)
+  (overlap_iterations_a = [0])
+  (overlap_iterations_b = [0]))
+(analyze_overlapping_iterations 
+  (chrec_a = {0B, +, (long long unsigned int) w_40(D)}_1)
+  (chrec_b = {0B, +, (long long unsigned int) w_40(D)}_1)
+  (overlap_iterations_a = [0])
+  (overlap_iterations_b = [0]))
+(build_classic_dist_vector
+  dist_vector = (0 0 
+  )
+)
+)
+(compute_affine_dependence
+  ref_a: (*_26)[x_53], stmt_a: _27 = (*_26)[x_53];
+  ref_b: (*_26)[x_53], stmt_b: _27 = (*_26)[x_53];
+(analyze_overlapping_iterations 
+  (chrec_a = {1, +, 1}_2)
+  (chrec_b = {1, +, 1}_2)
+  (overlap_iterations_a = [0])
+  (overlap_iterations_b = [0]))
+(analyze_overlapping_iterations 
+  (chrec_a = {0B, +, (long long unsigned int) w_40(D)}_1)
+  (chrec_b = {0B, +, (long long unsigned int) w_40(D)}_1)
+  (overlap_iterations_a = [0])
+  (overlap_iterations_b = [0]))
+(build_classic_dist_vector
+  dist_vector = (0 0 
+  )
+)
+)
+(compute_affine_dependence
+  ref_a: (*_29)[x_53], stmt_a: (*_29)[x_53] = _45;
+  ref_b: (*_29)[x_53], stmt_b: (*_29)[x_53] = _45;
+(analyze_overlapping_iterations 
+  (chrec_a = {1, +, 1}_2)
+  (chrec_b = {1, +, 1}_2)
+  (overlap_iterations_a = [0])
+  (overlap_iterations_b = [0]))
+(analyze_overlapping_iterations 
+  (chrec_a = {0B, +, (long long unsigned int) w_40(D)}_1)
+  (chrec_b = {0B, +, (long long unsigned int) w_40(D)}_1)
+  (overlap_iterations_a = [0])
+  (overlap_iterations_b = [0]))
+(build_classic_dist_vector
+  dist_vector = (0 0 
+  )
+)
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _5 = (*_4)[x_53];
+#  ref: (*_4)[x_53];
+#  base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D));
+#  Access function 0: {1, +, 1}_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _9 = (*_4)[_8];
+#  ref: (*_4)[_8];
+#  base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D));
+#  Access function 0: {0, +, 1}<nw>_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+  access_fn_A: {1, +, 1}_2
+  access_fn_B: {0, +, 1}<nw>_2
+
+ (subscript 
+  iterations_that_access_an_element_twice_in_A: [1 + 1 * x_1]
+  last_conflict: 2147483644
+  iterations_that_access_an_element_twice_in_B: [0 + 1 * x_1]
+  last_conflict: 2147483644
+  (Subscript distance: 1 ))
+  access_fn_A: {0B, +, (long long unsigned int) w_40(D)}_1
+  access_fn_B: {0B, +, (long long unsigned int) w_40(D)}_1
+
+ (subscript 
+  iterations_that_access_an_element_twice_in_A: [0]
+  last_conflict: scev_not_known
+  iterations_that_access_an_element_twice_in_B: [0]
+  last_conflict: scev_not_known
+  (Subscript distance: 0 ))
+  loop nest: (1 2 )
+  distance_vector: 0 1 
+  direction_vector:     =    +
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _5 = (*_4)[x_53];
+#  ref: (*_4)[x_53];
+#  base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D));
+#  Access function 0: {1, +, 1}_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _13 = (*_4)[_12];
+#  ref: (*_4)[_12];
+#  base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D));
+#  Access function 0: {2, +, 1}<nw>_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+  access_fn_A: {1, +, 1}_2
+  access_fn_B: {2, +, 1}<nw>_2
+
+ (subscript 
+  iterations_that_access_an_element_twice_in_A: [0 + 1 * x_1]
+  last_conflict: 2147483644
+  iterations_that_access_an_element_twice_in_B: [1 + 1 * x_1]
+  last_conflict: 2147483644
+  (Subscript distance: -1 ))
+  access_fn_A: {0B, +, (long long unsigned int) w_40(D)}_1
+  access_fn_B: {0B, +, (long long unsigned int) w_40(D)}_1
+
+ (subscript 
+  iterations_that_access_an_element_twice_in_A: [0]
+  last_conflict: scev_not_known
+  iterations_that_access_an_element_twice_in_B: [0]
+  last_conflict: scev_not_known
+  (Subscript distance: 0 ))
+  loop nest: (1 2 )
+  distance_vector: 0 1 
+  direction_vector:     =    +
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _5 = (*_4)[x_53];
+#  ref: (*_4)[x_53];
+#  base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D));
+#  Access function 0: {1, +, 1}_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _20 = (*_19)[x_53];
+#  ref: (*_19)[x_53];
+#  base_object: MEM[(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *)in_36(D)];
+#  Access function 0: {1, +, 1}_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+    (don't know)
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _5 = (*_4)[x_53];
+#  ref: (*_4)[x_53];
+#  base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D));
+#  Access function 0: {1, +, 1}_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _27 = (*_26)[x_53];
+#  ref: (*_26)[x_53];
+#  base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D) * 2);
+#  Access function 0: {1, +, 1}_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+    (don't know)
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _5 = (*_4)[x_53];
+#  ref: (*_4)[x_53];
+#  base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D));
+#  Access function 0: {1, +, 1}_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+#(Data Ref: 
+#  bb: 8 
+#  stmt: (*_29)[x_53] = _45;
+#  ref: (*_29)[x_53];
+#  base_object: (*(unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) out_37(D) + (sizetype) w_40(D));
+#  Access function 0: {1, +, 1}_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+    (no dependence)
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _9 = (*_4)[_8];
+#  ref: (*_4)[_8];
+#  base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D));
+#  Access function 0: {0, +, 1}<nw>_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _13 = (*_4)[_12];
+#  ref: (*_4)[_12];
+#  base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D));
+#  Access function 0: {2, +, 1}<nw>_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+  access_fn_A: {0, +, 1}<nw>_2
+  access_fn_B: {2, +, 1}<nw>_2
+
+ (subscript 
+  iterations_that_access_an_element_twice_in_A: [0 + 1 * x_1]
+  last_conflict: 2147483643
+  iterations_that_access_an_element_twice_in_B: [2 + 1 * x_1]
+  last_conflict: 2147483643
+  (Subscript distance: -2 ))
+  access_fn_A: {0B, +, (long long unsigned int) w_40(D)}_1
+  access_fn_B: {0B, +, (long long unsigned int) w_40(D)}_1
+
+ (subscript 
+  iterations_that_access_an_element_twice_in_A: [0]
+  last_conflict: scev_not_known
+  iterations_that_access_an_element_twice_in_B: [0]
+  last_conflict: scev_not_known
+  (Subscript distance: 0 ))
+  loop nest: (1 2 )
+  distance_vector: 0 2 
+  direction_vector:     =    +
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _9 = (*_4)[_8];
+#  ref: (*_4)[_8];
+#  base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D));
+#  Access function 0: {0, +, 1}<nw>_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _20 = (*_19)[x_53];
+#  ref: (*_19)[x_53];
+#  base_object: MEM[(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *)in_36(D)];
+#  Access function 0: {1, +, 1}_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+    (don't know)
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _9 = (*_4)[_8];
+#  ref: (*_4)[_8];
+#  base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D));
+#  Access function 0: {0, +, 1}<nw>_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _27 = (*_26)[x_53];
+#  ref: (*_26)[x_53];
+#  base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D) * 2);
+#  Access function 0: {1, +, 1}_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+    (don't know)
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _9 = (*_4)[_8];
+#  ref: (*_4)[_8];
+#  base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D));
+#  Access function 0: {0, +, 1}<nw>_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+#(Data Ref: 
+#  bb: 8 
+#  stmt: (*_29)[x_53] = _45;
+#  ref: (*_29)[x_53];
+#  base_object: (*(unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) out_37(D) + (sizetype) w_40(D));
+#  Access function 0: {1, +, 1}_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+    (no dependence)
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _13 = (*_4)[_12];
+#  ref: (*_4)[_12];
+#  base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D));
+#  Access function 0: {2, +, 1}<nw>_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _20 = (*_19)[x_53];
+#  ref: (*_19)[x_53];
+#  base_object: MEM[(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *)in_36(D)];
+#  Access function 0: {1, +, 1}_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+    (don't know)
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _13 = (*_4)[_12];
+#  ref: (*_4)[_12];
+#  base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D));
+#  Access function 0: {2, +, 1}<nw>_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _27 = (*_26)[x_53];
+#  ref: (*_26)[x_53];
+#  base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D) * 2);
+#  Access function 0: {1, +, 1}_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+    (don't know)
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _13 = (*_4)[_12];
+#  ref: (*_4)[_12];
+#  base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D));
+#  Access function 0: {2, +, 1}<nw>_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+#(Data Ref: 
+#  bb: 8 
+#  stmt: (*_29)[x_53] = _45;
+#  ref: (*_29)[x_53];
+#  base_object: (*(unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) out_37(D) + (sizetype) w_40(D));
+#  Access function 0: {1, +, 1}_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+    (no dependence)
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _20 = (*_19)[x_53];
+#  ref: (*_19)[x_53];
+#  base_object: MEM[(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *)in_36(D)];
+#  Access function 0: {1, +, 1}_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _27 = (*_26)[x_53];
+#  ref: (*_26)[x_53];
+#  base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D) * 2);
+#  Access function 0: {1, +, 1}_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+    (don't know)
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _20 = (*_19)[x_53];
+#  ref: (*_19)[x_53];
+#  base_object: MEM[(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *)in_36(D)];
+#  Access function 0: {1, +, 1}_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+#(Data Ref: 
+#  bb: 8 
+#  stmt: (*_29)[x_53] = _45;
+#  ref: (*_29)[x_53];
+#  base_object: (*(unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) out_37(D) + (sizetype) w_40(D));
+#  Access function 0: {1, +, 1}_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+    (no dependence)
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _27 = (*_26)[x_53];
+#  ref: (*_26)[x_53];
+#  base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D) * 2);
+#  Access function 0: {1, +, 1}_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+#(Data Ref: 
+#  bb: 8 
+#  stmt: (*_29)[x_53] = _45;
+#  ref: (*_29)[x_53];
+#  base_object: (*(unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) out_37(D) + (sizetype) w_40(D));
+#  Access function 0: {1, +, 1}_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+    (no dependence)
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _5 = (*_4)[x_53];
+#  ref: (*_4)[x_53];
+#  base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D));
+#  Access function 0: {1, +, 1}_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _5 = (*_4)[x_53];
+#  ref: (*_4)[x_53];
+#  base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D));
+#  Access function 0: {1, +, 1}_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+  access_fn_A: {1, +, 1}_2
+  access_fn_B: {1, +, 1}_2
+
+ (subscript 
+  iterations_that_access_an_element_twice_in_A: [0]
+  last_conflict: scev_not_known
+  iterations_that_access_an_element_twice_in_B: [0]
+  last_conflict: scev_not_known
+  (Subscript distance: 0 ))
+  access_fn_A: {0B, +, (long long unsigned int) w_40(D)}_1
+  access_fn_B: {0B, +, (long long unsigned int) w_40(D)}_1
+
+ (subscript 
+  iterations_that_access_an_element_twice_in_A: [0]
+  last_conflict: scev_not_known
+  iterations_that_access_an_element_twice_in_B: [0]
+  last_conflict: scev_not_known
+  (Subscript distance: 0 ))
+  loop nest: (1 2 )
+  distance_vector: 0 0 
+  direction_vector:     =    =
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _9 = (*_4)[_8];
+#  ref: (*_4)[_8];
+#  base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D));
+#  Access function 0: {0, +, 1}<nw>_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _9 = (*_4)[_8];
+#  ref: (*_4)[_8];
+#  base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D));
+#  Access function 0: {0, +, 1}<nw>_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+  access_fn_A: {0, +, 1}<nw>_2
+  access_fn_B: {0, +, 1}<nw>_2
+
+ (subscript 
+  iterations_that_access_an_element_twice_in_A: [0]
+  last_conflict: scev_not_known
+  iterations_that_access_an_element_twice_in_B: [0]
+  last_conflict: scev_not_known
+  (Subscript distance: 0 ))
+  access_fn_A: {0B, +, (long long unsigned int) w_40(D)}_1
+  access_fn_B: {0B, +, (long long unsigned int) w_40(D)}_1
+
+ (subscript 
+  iterations_that_access_an_element_twice_in_A: [0]
+  last_conflict: scev_not_known
+  iterations_that_access_an_element_twice_in_B: [0]
+  last_conflict: scev_not_known
+  (Subscript distance: 0 ))
+  loop nest: (1 2 )
+  distance_vector: 0 0 
+  direction_vector:     =    =
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _13 = (*_4)[_12];
+#  ref: (*_4)[_12];
+#  base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D));
+#  Access function 0: {2, +, 1}<nw>_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _13 = (*_4)[_12];
+#  ref: (*_4)[_12];
+#  base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D));
+#  Access function 0: {2, +, 1}<nw>_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+  access_fn_A: {2, +, 1}<nw>_2
+  access_fn_B: {2, +, 1}<nw>_2
+
+ (subscript 
+  iterations_that_access_an_element_twice_in_A: [0]
+  last_conflict: scev_not_known
+  iterations_that_access_an_element_twice_in_B: [0]
+  last_conflict: scev_not_known
+  (Subscript distance: 0 ))
+  access_fn_A: {0B, +, (long long unsigned int) w_40(D)}_1
+  access_fn_B: {0B, +, (long long unsigned int) w_40(D)}_1
+
+ (subscript 
+  iterations_that_access_an_element_twice_in_A: [0]
+  last_conflict: scev_not_known
+  iterations_that_access_an_element_twice_in_B: [0]
+  last_conflict: scev_not_known
+  (Subscript distance: 0 ))
+  loop nest: (1 2 )
+  distance_vector: 0 0 
+  direction_vector:     =    =
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _20 = (*_19)[x_53];
+#  ref: (*_19)[x_53];
+#  base_object: MEM[(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *)in_36(D)];
+#  Access function 0: {1, +, 1}_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _20 = (*_19)[x_53];
+#  ref: (*_19)[x_53];
+#  base_object: MEM[(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *)in_36(D)];
+#  Access function 0: {1, +, 1}_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+  access_fn_A: {1, +, 1}_2
+  access_fn_B: {1, +, 1}_2
+
+ (subscript 
+  iterations_that_access_an_element_twice_in_A: [0]
+  last_conflict: scev_not_known
+  iterations_that_access_an_element_twice_in_B: [0]
+  last_conflict: scev_not_known
+  (Subscript distance: 0 ))
+  access_fn_A: {0B, +, (long long unsigned int) w_40(D)}_1
+  access_fn_B: {0B, +, (long long unsigned int) w_40(D)}_1
+
+ (subscript 
+  iterations_that_access_an_element_twice_in_A: [0]
+  last_conflict: scev_not_known
+  iterations_that_access_an_element_twice_in_B: [0]
+  last_conflict: scev_not_known
+  (Subscript distance: 0 ))
+  loop nest: (1 2 )
+  distance_vector: 0 0 
+  direction_vector:     =    =
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _27 = (*_26)[x_53];
+#  ref: (*_26)[x_53];
+#  base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D) * 2);
+#  Access function 0: {1, +, 1}_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+#(Data Ref: 
+#  bb: 5 
+#  stmt: _27 = (*_26)[x_53];
+#  ref: (*_26)[x_53];
+#  base_object: (*(const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) in_36(D) + (sizetype) w_40(D) * 2);
+#  Access function 0: {1, +, 1}_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+  access_fn_A: {1, +, 1}_2
+  access_fn_B: {1, +, 1}_2
+
+ (subscript 
+  iterations_that_access_an_element_twice_in_A: [0]
+  last_conflict: scev_not_known
+  iterations_that_access_an_element_twice_in_B: [0]
+  last_conflict: scev_not_known
+  (Subscript distance: 0 ))
+  access_fn_A: {0B, +, (long long unsigned int) w_40(D)}_1
+  access_fn_B: {0B, +, (long long unsigned int) w_40(D)}_1
+
+ (subscript 
+  iterations_that_access_an_element_twice_in_A: [0]
+  last_conflict: scev_not_known
+  iterations_that_access_an_element_twice_in_B: [0]
+  last_conflict: scev_not_known
+  (Subscript distance: 0 ))
+  loop nest: (1 2 )
+  distance_vector: 0 0 
+  direction_vector:     =    =
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 8 
+#  stmt: (*_29)[x_53] = _45;
+#  ref: (*_29)[x_53];
+#  base_object: (*(unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) out_37(D) + (sizetype) w_40(D));
+#  Access function 0: {1, +, 1}_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+#(Data Ref: 
+#  bb: 8 
+#  stmt: (*_29)[x_53] = _45;
+#  ref: (*_29)[x_53];
+#  base_object: (*(unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] *) out_37(D) + (sizetype) w_40(D));
+#  Access function 0: {1, +, 1}_2
+#  Access function 1: {0B, +, (long long unsigned int) w_40(D)}_1
+#)
+  access_fn_A: {1, +, 1}_2
+  access_fn_B: {1, +, 1}_2
+
+ (subscript 
+  iterations_that_access_an_element_twice_in_A: [0]
+  last_conflict: scev_not_known
+  iterations_that_access_an_element_twice_in_B: [0]
+  last_conflict: scev_not_known
+  (Subscript distance: 0 ))
+  access_fn_A: {0B, +, (long long unsigned int) w_40(D)}_1
+  access_fn_B: {0B, +, (long long unsigned int) w_40(D)}_1
+
+ (subscript 
+  iterations_that_access_an_element_twice_in_A: [0]
+  last_conflict: scev_not_known
+  iterations_that_access_an_element_twice_in_B: [0]
+  last_conflict: scev_not_known
+  (Subscript distance: 0 ))
+  loop nest: (1 2 )
+  distance_vector: 0 0 
+  direction_vector:     =    =
+)
+  SUCCESS: may be parallelized
+src/gcc_auto.cpp:31:23: optimized: parallelizing outer loop 1
+
+Updating SSA:
+Registering new PHI nodes in block #30
+Registering new PHI nodes in block #21
+Registering new PHI nodes in block #31
+Registering new PHI nodes in block #10
+Updating SSA information for statement _109 = y_52 + 1;
+Updating SSA information for statement _1 = (long long unsigned int) y_52;
+Updating SSA information for statement _2 = (long long unsigned int) w_40(D);
+Updating SSA information for statement _3 = _1 * _2;
+Updating SSA information for statement _4 = in_36(D) + _3;
+Updating SSA information for statement _16 = y_52 + -1;
+Updating SSA information for statement _17 = (long long unsigned int) _16;
+Updating SSA information for statement _18 = _2 * _17;
+Updating SSA information for statement _19 = in_36(D) + _18;
+Updating SSA information for statement _24 = (long long unsigned int) _109;
+Updating SSA information for statement _25 = _2 * _24;
+Updating SSA information for statement _26 = in_36(D) + _25;
+Updating SSA information for statement _29 = out_37(D) + _3;
+Registering new PHI nodes in block #5
+Updating SSA information for statement _5 = (*_4)[x_53];
+Updating SSA information for statement _6 = (int) _5;
+Updating SSA information for statement _7 = _6 * 5;
+Updating SSA information for statement _8 = x_53 + -1;
+Updating SSA information for statement _9 = (*_4)[_8];
+Updating SSA information for statement _10 = (int) _9;
+Updating SSA information for statement _11 = _7 - _10;
+Updating SSA information for statement _12 = x_53 + 1;
+Updating SSA information for statement _13 = (*_4)[_12];
+Updating SSA information for statement _14 = (int) _13;
+Updating SSA information for statement _15 = _11 - _14;
+Updating SSA information for statement _20 = (*_19)[x_53];
+Updating SSA information for statement _21 = (int) _20;
+Updating SSA information for statement _22 = _15 - _21;
+Updating SSA information for statement _27 = (*_26)[x_53];
+Updating SSA information for statement _28 = (int) _27;
+Updating SSA information for statement v_42 = _22 - _28;
+Updating SSA information for statement if (v_42 >= 0)
+Registering new PHI nodes in block #6
+Updating SSA information for statement if (v_42 <= 255)
+Registering new PHI nodes in block #7
+Updating SSA information for statement _43 = (unsigned char) v_42;
+Registering new PHI nodes in block #8
+Updating SSA information for statement (*_29)[x_53] = _45;
+Updating SSA information for statement if (_12 < _51)
+Registering new PHI nodes in block #13
+Registering new PHI nodes in block #9
+Updating SSA information for statement if (_48 > _109)
+Registering new PHI nodes in block #12
+Registering new PHI nodes in block #32
+Registering new PHI nodes in block #22
+Updating SSA information for statement _100 = y_52 + 1;
+Updating SSA information for statement _99 = (long long unsigned int) y_52;
+Updating SSA information for statement _98 = (long long unsigned int) w_40(D);
+Updating SSA information for statement _97 = _1 * _2;
+Updating SSA information for statement _96 = in_36(D) + _3;
+Updating SSA information for statement _95 = y_52 + -1;
+Updating SSA information for statement _94 = (long long unsigned int) _16;
+Updating SSA information for statement _93 = _2 * _17;
+Updating SSA information for statement _92 = in_36(D) + _18;
+Updating SSA information for statement _91 = (long long unsigned int) _109;
+Updating SSA information for statement _90 = _2 * _24;
+Updating SSA information for statement _89 = in_36(D) + _25;
+Updating SSA information for statement _88 = out_37(D) + _3;
+Registering new PHI nodes in block #23
+Updating SSA information for statement _85 = (*_4)[x_53];
+Updating SSA information for statement _84 = (int) _5;
+Updating SSA information for statement _83 = _6 * 5;
+Updating SSA information for statement _82 = x_53 + -1;
+Updating SSA information for statement _81 = (*_4)[_8];
+Updating SSA information for statement _80 = (int) _9;
+Updating SSA information for statement _79 = _7 - _10;
+Updating SSA information for statement _78 = x_53 + 1;
+Updating SSA information for statement _77 = (*_4)[_12];
+Updating SSA information for statement _76 = (int) _13;
+Updating SSA information for statement _75 = _11 - _14;
+Updating SSA information for statement _74 = (*_19)[x_53];
+Updating SSA information for statement _73 = (int) _20;
+Updating SSA information for statement _72 = _15 - _21;
+Updating SSA information for statement _71 = (*_26)[x_53];
+Updating SSA information for statement _70 = (int) _27;
+Updating SSA information for statement v_69 = _22 - _28;
+Updating SSA information for statement if (v_42 >= 0)
+Registering new PHI nodes in block #24
+Updating SSA information for statement if (v_42 <= 255)
+Registering new PHI nodes in block #25
+Updating SSA information for statement _68 = (unsigned char) v_42;
+Registering new PHI nodes in block #26
+Updating SSA information for statement (*_29)[x_53] = _45;
+Updating SSA information for statement if (_12 < _51)
+Registering new PHI nodes in block #27
+Registering new PHI nodes in block #28
+Updating SSA information for statement if (_48 > _109)
+Registering new PHI nodes in block #29
+
+SSA replacement table
+N_i -> { O_1 ... O_j } means that N_i replaces O_1, ..., O_j
+
+.MEM_65 -> { .MEM_55 }
+.MEM_66 -> { .MEM_44 }
+_67 -> { _45 }
+_68 -> { _43 }
+v_69 -> { v_42 }
+_70 -> { _28 }
+_71 -> { _27 }
+_72 -> { _22 }
+_73 -> { _21 }
+_74 -> { _20 }
+_75 -> { _15 }
+_76 -> { _14 }
+_77 -> { _13 }
+_78 -> { _12 }
+_79 -> { _11 }
+_80 -> { _10 }
+_81 -> { _9 }
+_82 -> { _8 }
+_83 -> { _7 }
+_84 -> { _6 }
+_85 -> { _5 }
+.MEM_86 -> { .MEM_54 }
+x_87 -> { x_53 }
+_88 -> { _29 }
+_89 -> { _26 }
+_90 -> { _25 }
+_91 -> { _24 }
+_92 -> { _19 }
+_93 -> { _18 }
+_94 -> { _17 }
+_95 -> { _16 }
+_96 -> { _4 }
+_97 -> { _3 }
+_98 -> { _2 }
+_99 -> { _1 }
+_100 -> { _109 }
+.MEM_104 -> { .MEM_57 }
+y_105 -> { y_52 }
+Incremental SSA update started at block: 30
+Number of blocks in CFG: 33
+Number of blocks to update: 17 ( 52%)
+Affected blocks: 5 6 7 8 9 10 12 13 21 22 23 24 25 26 27 28 29
+
+
+alternative exit-first loop transform succeeded for loop 1
+Skipping loop 2 as inner loop of parallelized loop
+
+Updating SSA:
+Registering new PHI nodes in block #0
+Registering new PHI nodes in block #2
+Registering new PHI nodes in block #3
+Registering new PHI nodes in block #20
+Registering new PHI nodes in block #30
+Registering new PHI nodes in block #32
+Registering new PHI nodes in block #22
+Registering new PHI nodes in block #23
+Updating SSA information for statement _85 = (*_96)[x_87];
+Updating SSA information for statement _81 = (*_96)[_82];
+Updating SSA information for statement _77 = (*_96)[_78];
+Updating SSA information for statement _74 = (*_92)[x_87];
+Updating SSA information for statement _71 = (*_89)[x_87];
+Registering new PHI nodes in block #24
+Registering new PHI nodes in block #25
+Registering new PHI nodes in block #26
+Updating SSA information for statement (*_88)[x_87] = _67;
+Registering new PHI nodes in block #27
+Registering new PHI nodes in block #28
+Registering new PHI nodes in block #29
+Registering new PHI nodes in block #31
+Updating SSA information for statement .paral_data_store.244.w = w_40(D);
+Updating SSA information for statement .paral_data_store.244.D.80420 = _61;
+Updating SSA information for statement .paral_data_store.244.in = in_36(D);
+Updating SSA information for statement .paral_data_store.244.out = out_37(D);
+Updating SSA information for statement .paral_data_store.244.D.80423 = _51;
+Registering new PHI nodes in block #35
+Updating SSA information for statement w.238_49 = .paral_data_load.245_34->w;
+Updating SSA information for statement _50 = .paral_data_load.245_34->D.80420;
+Updating SSA information for statement in.239_47 = .paral_data_load.245_34->in;
+Updating SSA information for statement out.240_46 = .paral_data_load.245_34->out;
+Updating SSA information for statement _35 = .paral_data_load.245_34->D.80423;
+Registering new PHI nodes in block #37
+Registering new PHI nodes in block #33
+Registering new PHI nodes in block #10
+Registering new PHI nodes in block #5
+Updating SSA information for statement _5 = (*_4)[x.241_53];
+Updating SSA information for statement _9 = (*_4)[_8];
+Updating SSA information for statement _13 = (*_4)[_12];
+Updating SSA information for statement _20 = (*_19)[x.241_53];
+Updating SSA information for statement _27 = (*_26)[x.241_53];
+Registering new PHI nodes in block #6
+Registering new PHI nodes in block #7
+Registering new PHI nodes in block #8
+Updating SSA information for statement (*_29)[x.241_53] = _45;
+Registering new PHI nodes in block #13
+Registering new PHI nodes in block #9
+Registering new PHI nodes in block #12
+Registering new PHI nodes in block #39
+Registering new PHI nodes in block #38
+Registering new PHI nodes in block #36
+Registering new PHI nodes in block #34
+Registering new PHI nodes in block #21
+Registering new PHI nodes in block #11
+Updating SSA information for statement return;
+
+Symbols to be put in SSA form
+{ D.79385 }
+Incremental SSA update started at block: 0
+Number of blocks in CFG: 40
+Number of blocks to update: 32 ( 80%)
+Affected blocks: 0 2 3 5 6 7 8 9 10 11 12 13 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39
+
+
+__attribute__((noinline))
+void sharpen_by_rows (const uint8_t * restrict in, uint8_t * restrict out, int w, int h)
+{
+  struct  * .paral_data_load.245;
+  struct  .paral_data_store.244;
+  int v.242;
+  int x.241;
+  uint8_t * restrict out.240;
+  const uint8_t * restrict in.239;
+  int w.238;
+  int y.237;
+  int v;
+  int x;
+  int y;
+  long long unsigned int _1;
+  long long unsigned int _2;
+  long long unsigned int _3;
+  const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] * _4;
+  unsigned char _5;
+  int _6;
+  int _7;
+  int _8;
+  unsigned char _9;
+  int _10;
+  int _11;
+  int _12;
+  unsigned char _13;
+  int _14;
+  int _15;
+  int _16;
+  long long unsigned int _17;
+  long long unsigned int _18;
+  const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] * _19;
+  unsigned char _20;
+  int _21;
+  int _22;
+  long long unsigned int _24;
+  long long unsigned int _25;
+  const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] * _26;
+  unsigned char _27;
+  int _28;
+  unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] * _29;
+  signed int ivtmp_31;
+  int _35;
+  unsigned char _43;
+  unsigned char _45;
+  int _48;
+  signed int _50;
+  int _51;
+  signed int ivtmp_59;
+  signed int _61;
+  signed int ivtmp_62;
+  signed int ivtmp_63;
+  signed int _64;
+  unsigned char _67;
+  unsigned char _68;
+  int _70;
+  unsigned char _71;
+  int _72;
+  int _73;
+  unsigned char _74;
+  int _75;
+  int _76;
+  unsigned char _77;
+  int _78;
+  int _79;
+  int _80;
+  unsigned char _81;
+  int _82;
+  int _83;
+  int _84;
+  unsigned char _85;
+  unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] * _88;
+  const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] * _89;
+  long long unsigned int _90;
+  long long unsigned int _91;
+  const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] * _92;
+  long long unsigned int _93;
+  long long unsigned int _94;
+  int _95;
+  const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] * _96;
+  long long unsigned int _97;
+  long long unsigned int _98;
+  long long unsigned int _99;
+  int _100;
+  unsigned int _106;
+  int _109;
+  unsigned int _110;
+
+  <bb 2> [local count: 14598061]:
+  if (h_39(D) > 2)
+    goto <bb 3>; [89.00%]
+  else
+    goto <bb 11>; [11.00%]
+
+  <bb 3> [local count: 12992274]:
+  _48 = h_39(D) + -1;
+  _51 = w_40(D) + -1;
+  if (w_40(D) > 2)
+    goto <bb 20>; [89.00%]
+  else
+    goto <bb 11>; [11.00%]
+
+  <bb 20> [local count: 11563124]:
+  _110 = (unsigned int) h_39(D);
+  _106 = _110 + 4294967293;
+
+  <bb 30> [local count: 11563124]:
+  if (_106 > 6)
+    goto <bb 31>; [80.00%]
+  else
+    goto <bb 32>; [20.00%]
+
+  <bb 5> [local count: 764504183]:
+  # x.241_53 = PHI <_12(13), 1(10)>
+  _5 = (*_4)[x.241_53];
+  _6 = (int) _5;
+  _7 = _6 * 5;
+  _8 = x.241_53 + -1;
+  _9 = (*_4)[_8];
+  _10 = (int) _9;
+  _11 = _7 - _10;
+  _12 = x.241_53 + 1;
+  _13 = (*_4)[_12];
+  _14 = (int) _13;
+  _15 = _11 - _14;
+  _20 = (*_19)[x.241_53];
+  _21 = (int) _20;
+  _22 = _15 - _21;
+  _27 = (*_26)[x.241_53];
+  _28 = (int) _27;
+  v.242_42 = _22 - _28;
+  if (v.242_42 >= 0)
+    goto <bb 6>; [59.00%]
+  else
+    goto <bb 8>; [41.00%]
+
+  <bb 6> [local count: 451057471]:
+  if (v.242_42 <= 255)
+    goto <bb 7>; [65.00%]
+  else
+    goto <bb 8>; [35.00%]
+
+  <bb 7> [local count: 293187355]:
+  _43 = (unsigned char) v.242_42;
+
+  <bb 8> [local count: 764504185]:
+  # _45 = PHI <0(5), 255(6), _43(7)>
+  (*_29)[x.241_53] = _45;
+  if (_12 < _35)
+    goto <bb 13>; [89.00%]
+  else
+    goto <bb 9>; [11.00%]
+
+  <bb 13> [local count: 680408725]:
+  goto <bb 5>; [100.00%]
+
+  <bb 9> [local count: 84095460]:
+  goto <bb 12>; [100.00%]
+
+  <bb 35> [local count: 9250499]:
+  .paral_data_param_33 = &.paral_data_store.244;
+  .paral_data_load.245_34 = (struct  *) .paral_data_param_33;
+  w.238_49 = .paral_data_load.245_34->w;
+  _50 = .paral_data_load.245_34->D.80420;
+  in.239_47 = .paral_data_load.245_34->in;
+  out.240_46 = .paral_data_load.245_34->out;
+  _35 = .paral_data_load.245_34->D.80423;
+
+  <bb 37> [local count: 9250499]:
+  #pragma omp for schedule(static)
+  for (ivtmp_31 = 0; ivtmp_31 < _50; ivtmp_31 =  + 1)
+
+  <bb 33> [local count: 84095460]:
+  # ivtmp_59 = PHI <ivtmp_62(39), ivtmp_31(37)>
+  goto <bb 10>; [100.00%]
+
+  <bb 12> [local count: 74844959]:
+  #pragma omp continue (ivtmp_62, ivtmp_59)
+  goto <bb 38>; [100.00%]
+
+  <bb 39> [local count: 74844959]:
+  goto <bb 33>; [100.00%]
+
+  <bb 32> [local count: 2312625]:
+
+  <bb 22> [local count: 21023864]:
+  # y_105 = PHI <1(32), _100(29)>
+  _100 = y_105 + 1;
+  _99 = (long long unsigned int) y_105;
+  _98 = (long long unsigned int) w_40(D);
+  _97 = _99 * _98;
+  _96 = in_36(D) + _97;
+  _95 = y_105 + -1;
+  _94 = (long long unsigned int) _95;
+  _93 = _98 * _94;
+  _92 = in_36(D) + _93;
+  _91 = (long long unsigned int) _100;
+  _90 = _98 * _91;
+  _89 = in_36(D) + _90;
+  _88 = out_37(D) + _97;
+
+  <bb 23> [local count: 191126040]:
+  # x_87 = PHI <1(22), _78(27)>
+  _85 = (*_96)[x_87];
+  _84 = (int) _85;
+  _83 = _84 * 5;
+  _82 = x_87 + -1;
+  _81 = (*_96)[_82];
+  _80 = (int) _81;
+  _79 = _83 - _80;
+  _78 = x_87 + 1;
+  _77 = (*_96)[_78];
+  _76 = (int) _77;
+  _75 = _79 - _76;
+  _74 = (*_92)[x_87];
+  _73 = (int) _74;
+  _72 = _75 - _73;
+  _71 = (*_89)[x_87];
+  _70 = (int) _71;
+  v_69 = _72 - _70;
+  if (v_69 >= 0)
+    goto <bb 24>; [59.00%]
+  else
+    goto <bb 26>; [41.00%]
+
+  <bb 24> [local count: 112764364]:
+  if (v_69 <= 255)
+    goto <bb 25>; [65.00%]
+  else
+    goto <bb 26>; [35.00%]
+
+  <bb 25> [local count: 73296837]:
+  _68 = (unsigned char) v_69;
+
+  <bb 26> [local count: 191126041]:
+  # _67 = PHI <0(23), 255(24), _68(25)>
+  (*_88)[x_87] = _67;
+  if (_78 < _51)
+    goto <bb 27>; [89.00%]
+  else
+    goto <bb 28>; [11.00%]
+
+  <bb 27> [local count: 170102177]:
+  goto <bb 23>; [100.00%]
+
+  <bb 28> [local count: 21023864]:
+  if (_48 > _100)
+    goto <bb 29>; [89.00%]
+  else
+    goto <bb 21>; [11.00%]
+
+  <bb 29> [local count: 18711239]:
+  goto <bb 22>; [100.00%]
+
+  <bb 31> [local count: 9250499]:
+  _64 = (signed int) _106;
+  _61 = _64 + 1;
+  .paral_data_store.244.w = w_40(D);
+  .paral_data_store.244.D.80420 = _61;
+  .paral_data_store.244.in = in_36(D);
+  .paral_data_store.244.out = out_37(D);
+  .paral_data_store.244.D.80423 = _51;
+  #pragma omp parallel num_threads(4) [child fn: sharpen_by_rows.$loopfn.0 (.paral_data_store.244)]
+  goto <bb 35>; [100.00%]
+
+  <bb 10> [local count: 84095458]:
+  # ivtmp_63 = PHI <ivtmp_59(33)>
+  y.237_52 = ivtmp_63 + 1;
+  _109 = y.237_52 + 1;
+  _1 = (long long unsigned int) y.237_52;
+  _2 = (long long unsigned int) w.238_49;
+  _3 = _1 * _2;
+  _4 = in.239_47 + _3;
+  _16 = y.237_52 + -1;
+  _17 = (long long unsigned int) _16;
+  _18 = _2 * _17;
+  _19 = in.239_47 + _18;
+  _24 = (long long unsigned int) _109;
+  _25 = _2 * _24;
+  _26 = in.239_47 + _25;
+  _29 = out.240_46 + _3;
+  goto <bb 5>; [100.00%]
+
+  <bb 38> [local count: 9250501]:
+  #pragma omp return(nowait)
+
+  <bb 36> [local count: 9250501]:
+  #pragma omp return
+
+  <bb 34> [local count: 9250501]:
+
+  <bb 21> [local count: 11563126]:
+
+  <bb 11> [local count: 14598063]:
+  return;
+
+}
+
+
+
+;; Function sharpen_by_rows.$loopfn.0 (sharpen_by_rows.$loopfn.0, funcdef_no=4065, decl_uid=80426, cgraph_uid=2922, symbol_order=2807)
+
+void sharpen_by_rows.$loopfn.0 (void * .paral_data_param)
+{
+  int v.242;
+  int x.241;
+  int y.237;
+  signed int tt.247;
+  signed int q.246;
+  uint8_t * restrict out.240;
+  const uint8_t * restrict in.239;
+  int w.238;
+  signed int _5;
+  int _8;
+  int _9;
+  int _10;
+  signed int _11;
+  signed int _12;
+  signed int _13;
+  signed int ivtmp_15;
+  int _19;
+  long long unsigned int _20;
+  long long unsigned int _21;
+  long long unsigned int _22;
+  const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] * _23;
+  long long unsigned int _25;
+  long long unsigned int _26;
+  const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] * _27;
+  long long unsigned int _28;
+  long long unsigned int _29;
+  const unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] * _30;
+  unsigned char[0:(sizetype) ((ssizetype) SAVE_EXPR <w.0> - 1)] * _31;
+  int _33;
+  unsigned char _34;
+  int _35;
+  int _36;
+  int _37;
+  unsigned char _38;
+  int _39;
+  int _40;
+  unsigned char _41;
+  int _42;
+  int _43;
+  unsigned char _44;
+  int _45;
+  int _46;
+  unsigned char _47;
+  int _48;
+  unsigned char _50;
+  unsigned char _51;
+
+  <bb 2> [local count: 1169422]:
+  w.238_4 = MEM[(struct  *).paral_data_param_1(D)].w;
+  _5 = MEM[(struct  *).paral_data_param_1(D)].D.80420;
+  in.239_6 = MEM[(struct  *).paral_data_param_1(D)].in;
+  out.240_7 = MEM[(struct  *).paral_data_param_1(D)].out;
+  _8 = MEM[(struct  *).paral_data_param_1(D)].D.80423;
+  _9 = __builtin_omp_get_num_threads ();
+  _10 = __builtin_omp_get_thread_num ();
+  q.246_58 = _5 / _9;
+  tt.247_59 = _5 % _9;
+  if (_10 < tt.247_59)
+    goto <bb 12>; [25.00%]
+  else
+    goto <bb 3>; [75.00%]
+
+  <bb 3> [local count: 1169422]:
+  # q.246_55 = PHI <q.246_62(12), q.246_58(2)>
+  # tt.247_56 = PHI <0(12), tt.247_59(2)>
+  _11 = _10 * q.246_55;
+  _12 = _11 + tt.247_56;
+  _13 = _12 + q.246_55;
+  if (_12 >= _13)
+    goto <bb 11>; [0.00%]
+  else
+    goto <bb 4>; [100.00%]
+
+  <bb 4> [local count: 1169422]:
+  _21 = (long long unsigned int) w.238_4;
+
+  <bb 5> [local count: 118111600]:
+  # ivtmp_15 = PHI <y.237_18(13), _12(4)>
+  y.237_18 = ivtmp_15 + 1;
+  _19 = ivtmp_15 + 2;
+  _20 = (long long unsigned int) y.237_18;
+  _22 = _20 * _21;
+  _23 = in.239_6 + _22;
+  _25 = (long long unsigned int) ivtmp_15;
+  _26 = _21 * _25;
+  _27 = in.239_6 + _26;
+  _28 = (long long unsigned int) _19;
+  _29 = _21 * _28;
+  _30 = in.239_6 + _29;
+  _31 = out.240_7 + _22;
+
+  <bb 6> [local count: 1073741823]:
+  # x.241_32 = PHI <_33(14), 1(5)>
+  _34 = (*_23)[x.241_32];
+  _35 = (int) _34;
+  _36 = _35 * 5;
+  _37 = x.241_32 + -1;
+  _38 = (*_23)[_37];
+  _39 = (int) _38;
+  _40 = _36 - _39;
+  _33 = x.241_32 + 1;
+  _41 = (*_23)[_33];
+  _42 = (int) _41;
+  _43 = _40 - _42;
+  _44 = (*_27)[x.241_32];
+  _45 = (int) _44;
+  _46 = _43 - _45;
+  _47 = (*_30)[x.241_32];
+  _48 = (int) _47;
+  v.242_49 = _46 - _48;
+  if (v.242_49 >= 0)
+    goto <bb 9>; [59.00%]
+  else
+    goto <bb 7>; [41.00%]
+
+  <bb 7> [local count: 1073741824]:
+  # _50 = PHI <0(6), 255(9), _51(10)>
+  (*_31)[x.241_32] = _50;
+  if (_8 > _33)
+    goto <bb 14>; [89.00%]
+  else
+    goto <bb 8>; [11.00%]
+
+  <bb 14> [local count: 955630224]:
+  goto <bb 6>; [100.00%]
+
+  <bb 8> [local count: 118111600]:
+  if (_13 > y.237_18)
+    goto <bb 13>; [100.00%]
+  else
+    goto <bb 15>; [100.00%]
+
+  <bb 13> [local count: 118111600]:
+  goto <bb 5>; [100.00%]
+
+  <bb 9> [local count: 633507680]:
+  if (v.242_49 <= 255)
+    goto <bb 10>; [65.00%]
+  else
+    goto <bb 7>; [35.00%]
+
+  <bb 10> [local count: 411779991]:
+  _51 = (unsigned char) v.242_49;
+  goto <bb 7>; [100.00%]
+
+  <bb 15> [local count: 118111600]:
+
+  <bb 11> [local count: 118111600]:
+  return;
+
+  <bb 12> [local count: 292355]:
+  q.246_62 = q.246_58 + 1;
+  goto <bb 3>; [100.00%]
+
+}
+
+
