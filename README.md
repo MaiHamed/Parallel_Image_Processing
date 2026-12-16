@@ -74,7 +74,7 @@ vectorization comparison. For process thread counts on Windows, run
 with the UCRT64 toolchain on PATH. See the [experiment notes](docs/GCC_AUTO.md).
 
 ### Earlier comparisons
-Run the Member 5 experiment independently in Bash (MSYS2 UCRT64 on Windows).
+Run the GCC experiment independently in Bash (MSYS2 UCRT64 on Windows).
 
 ```bash
 make -j4 sequential tools gcc_auto openmp pthreads
@@ -86,7 +86,7 @@ Use your physical core count for `--cores`. The script checks all five builds
 (1, 2, 4, 8, 16) and times only counts within that limit. Omit `--compare openmp pthreads`
 to run just GCC and the baseline. For a single thread count use
 `make gcc_auto GCC_AUTO_THREADS=4`. Each binary reports the **requested** thread count.
-See [Member 5 findings](docs/GCC_AUTO.md) and [compiler reports and timings](results/gcc_auto/).
+See [GCC findings](docs/GCC_AUTO.md) and [compiler reports and timings](results/gcc_auto/).
 
 To compare the original kernel, inner-loop and outer-loop GCC versions together,
 run `python3 scripts/benchmark_gcc.py --cores 8 --rows` after the build above,

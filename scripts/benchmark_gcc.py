@@ -1,4 +1,4 @@
-"""Run from the repository root after building the Member 5 targets."""
+"""Run from the repository root after building the GCC targets."""
 import argparse
 import csv
 import os

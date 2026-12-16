@@ -1,4 +1,4 @@
-"""Draw a dependency-free speedup chart from the Member 5 summary."""
+"""Draw a dependency-free speedup chart from the GCC summary."""
 import argparse
 import csv
 import math

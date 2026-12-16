@@ -1,4 +1,4 @@
-# Member 5 · GCC automatic parallelization
+# GCC automatic parallelization
 
 ## Combined comparison
 
@@ -46,7 +46,7 @@ original runtime and SIMD CSVs linked below are historical samples.
 ## Outer-loop follow-up (V2c)
 
 **GCC 16.2 automatically parallelized rows and vectorized columns** in
-[`gcc_rows`](../src/gcc_auto.cpp#L22). The two nested loops access contiguous
+[`gcc_rows`](../src/gcc_auto.cpp#L24). The two nested loops access contiguous
 grayscale storage with `src[y][x]` and `dst[y][x]`. The runtime-width row type
 uses a GNU C++ extension. Separate restricted buffers and a pre-copied border
 leave just one output write per interior pixel. The arithmetic is identical to
@@ -86,6 +86,13 @@ outweighed the savings. The best count can vary by machine and workload.
 
 ## Original experiment (V2 and V2b)
 
+> **Historical run.** The timings in this section come from an earlier,
+> noisier run: its 8K sequential median was 21.02 ms, against 11.50 ms in the
+> [combined comparison](#combined-comparison). Its numbers are not comparable
+> with the combined run. Use the combined comparison and
+> [`combined/simd_8k.csv`](../results/gcc_auto/combined/simd_8k.csv) for the
+> paper. This section is kept for the build steps and the compiler evidence.
+
 GCC 16.2 vectorized the shared kernel. With a separate input/output
 aliasing contract and simpler border handling, GCC also distributed columns among
 threads. Repeating that work distribution for every row made 8K sharpening slower.
@@ -123,7 +130,7 @@ $env:Path = "C:\msys64\ucrt64\bin;$env:Path"
 ./scripts/check_gcc_runtime.ps1
 ```
 
-Rerunning replaces the corresponding Member 5 results. The Makefile sets
+Rerunning replaces the corresponding GCC results. The Makefile sets
 `-O3 -march=native` for everyone and adds `-ftree-parallelize-loops=N` for
 each GCC build. The CSV count is the compile-time request. At N=1 the parallel
 pass is disabled, so there may be no detailed dump.
@@ -139,10 +146,15 @@ pass is disabled, so there may be no detailed dump.
    `parallelizing inner loop 2` at common.hpp line 62. The row loop still fails
    dependency analysis. The [detailed dump](../results/gcc_auto/hinted-4-details.txt)
    shows the parallel region GCC inserted inside the row loop.
-3. The [eight-thread dump](../results/gcc_auto/hinted-8-details.txt) tests
-   `width - 3 > 798` for widths above two. SD (640) takes the serial path.
-   HD (1280) and wider images take the parallel path. This threshold is specific
-   to this compiler build.
+3. Before the parallel region, GCC tests the column count against a threshold
+   that depends on the requested thread count. The
+   [eight-thread dump](../results/gcc_auto/hinted-8-details.txt) tests
+   `width - 3 > 798`, so SD (640) takes the serial path and HD (1280) and wider
+   images take the parallel path. The
+   [four-thread dump](../results/gcc_auto/hinted-4-details.txt) tests
+   `width - 3 > 398`, so SD (637 > 398) also goes parallel. This explains why the
+   hinted SD median is 0.197 ms at eight threads but 19.478 ms at four threads in
+   the combined table. These thresholds are specific to this compiler build.
 
 ## 4. Check correctness and measure performance
 
@@ -161,11 +173,11 @@ Median kernel time in milliseconds with eight requested threads for parallel bui
 
 | Image | Sequential | GCC original | GCC hinted | OpenMP | Pthreads |
 |---|---:|---:|---:|---:|---:|
+| SD | 0.194 | 0.197 | 0.197 | 1.858 | 2.059 |
+| HD | 0.674 | 0.687 | 93.060 | 2.077 | 2.207 |
+| Full HD | 1.361 | 1.274 | 129.473 | 2.570 | 2.147 |
 | 4K | 5.546 | 5.036 | 242.922 | 4.270 | 3.910 |
 | 8K | 21.018 | 26.525 | 522.580 | 7.728 | 7.827 |
-| FHD | 1.361 | 1.274 | 129.473 | 2.570 | 2.147 |
-| HD | 0.674 | 0.687 | 93.060 | 2.077 | 2.207 |
-| SD | 0.194 | 0.197 | 0.197 | 1.858 | 2.059 |
 
 [Raw measurements](../results/gcc_auto/runs.csv) · [Medians, ranges, speedup and efficiency](../results/gcc_auto/summary.csv)
 
@@ -189,9 +201,13 @@ with seven additional workers. CPU time divided by wall time rose from 0.96 to
 1.20. This diagnostic includes file I/O and runtime threads. It does not measure
 the exact number of simultaneously busy workers.
 
-In an [8K control](../results/gcc_auto/no_vectorize_8k.csv) with
-`-fno-tree-vectorize`, sequential took 78.90 ms and the original four-thread
-request took 72.09 ms, compared with 21.02 and 21.79 ms in the main run.
-The hinted four-thread control took 370.75 ms. These separate runs support a
-substantial SIMD benefit for the single-core kernel. Absolute timings vary
-with system load. Repeat on the team's common machine for the final comparison.
+The [paired 8K vectorization check](../results/gcc_auto/combined/simd_8k.csv)
+supersedes the earlier [8K control](../results/gcc_auto/no_vectorize_8k.csv).
+That earlier control was very noisy: its sequential runs ranged from 67 to
+178 ms. In the paired check, each binary was built with and without
+`-fno-tree-vectorize` and timed back to back. Sequential took 11.38 ms with
+vectorization and 37.19 ms without it, so SIMD alone gives about 3.3× on one
+core. GCC rows at four threads took 5.43 ms and 11.32 ms. The original GCC
+build matched sequential in both modes (11.00 and 37.22 ms), confirming that it
+gains only from SIMD. Absolute timings vary with system load. Repeat on the
+team's common machine for the final comparison.
