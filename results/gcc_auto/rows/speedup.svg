@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="405">
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial,sans-serif" font-size="14" fill="#172f49">
+<text x="550" y="29" text-anchor="middle" font-size="21" fill="#172f49">Sharpening speedup relative to sequential (log scale)</text>
+<text x="390.0" y="59" text-anchor="middle" font-size="16" fill="#1261b4">gcc_auto</text>
+<text x="550.0" y="59" text-anchor="middle" font-size="16" fill="#ba4125">gcc_hinted</text>
+<text x="710.0" y="59" text-anchor="middle" font-size="16" fill="#007864">gcc_rows</text>
+<text x="165" y="91" text-anchor="middle" font-size="16" fill="#172f49">SD</text>
+<text x="85.0" y="355" text-anchor="middle" font-size="14" fill="#172f49">1</text>
+<text x="138.33333333333334" y="355" text-anchor="middle" font-size="14" fill="#172f49">2</text>
+<text x="191.66666666666669" y="355" text-anchor="middle" font-size="14" fill="#172f49">4</text>
+<text x="245.0" y="355" text-anchor="middle" font-size="14" fill="#172f49">8</text>
+<path d="M85 330.0h160" stroke="#d5dee7"/>
+<text x="37" y="335.0" text-anchor="middle" font-size="14" fill="#172f49">0.001×</text>
+<path d="M85 273.75h160" stroke="#d5dee7"/>
+<text x="37" y="278.75" text-anchor="middle" font-size="14" fill="#172f49">0.01×</text>
+<path d="M85 217.5h160" stroke="#d5dee7"/>
+<text x="37" y="222.5" text-anchor="middle" font-size="14" fill="#172f49">0.1×</text>
+<path d="M85 161.25h160" stroke="#556678"/>
+<text x="37" y="166.25" text-anchor="middle" font-size="14" fill="#172f49">1×</text>
+<path d="M85 105.0h160" stroke="#d5dee7"/>
+<text x="37" y="110.0" text-anchor="middle" font-size="14" fill="#172f49">10×</text>
+<polyline points="85.0,161.03 138.33333333333334,161.03 191.66666666666669,161.05 245.0,160.03" fill="none" stroke="#1261b4" stroke-width="2"/>
+<circle cx="85.0" cy="161.03" r="3.5" fill="#1261b4"/>
+<circle cx="138.33333333333334" cy="161.03" r="3.5" fill="#1261b4"/>
+<circle cx="191.66666666666669" cy="161.05" r="3.5" fill="#1261b4"/>
+<circle cx="245.0" cy="160.03" r="3.5" fill="#1261b4"/>
+<polyline points="85.0,160.65 138.33333333333334,280.13 191.66666666666669,287.06 245.0,160.93" fill="none" stroke="#ba4125" stroke-width="2"/>
+<circle cx="85.0" cy="160.65" r="3.5" fill="#ba4125"/>
+<circle cx="138.33333333333334" cy="280.13" r="3.5" fill="#ba4125"/>
+<circle cx="191.66666666666669" cy="287.06" r="3.5" fill="#ba4125"/>
+<circle cx="245.0" cy="160.93" r="3.5" fill="#ba4125"/>
+<polyline points="85.0,160.45 138.33333333333334,204.68 191.66666666666669,208.32 245.0,215.26" fill="none" stroke="#007864" stroke-width="2"/>
+<circle cx="85.0" cy="160.45" r="3.5" fill="#007864"/>
+<circle cx="138.33333333333334" cy="204.68" r="3.5" fill="#007864"/>
+<circle cx="191.66666666666669" cy="208.32" r="3.5" fill="#007864"/>
+<circle cx="245.0" cy="215.26" r="3.5" fill="#007864"/>
+<text x="370" y="91" text-anchor="middle" font-size="16" fill="#172f49">HD</text>
+<text x="290.0" y="355" text-anchor="middle" font-size="14" fill="#172f49">1</text>
+<text x="343.3333333333333" y="355" text-anchor="middle" font-size="14" fill="#172f49">2</text>
+<text x="396.6666666666667" y="355" text-anchor="middle" font-size="14" fill="#172f49">4</text>
+<text x="450.0" y="355" text-anchor="middle" font-size="14" fill="#172f49">8</text>
+<path d="M290 330.0h160" stroke="#d5dee7"/>
+<path d="M290 273.75h160" stroke="#d5dee7"/>
+<path d="M290 217.5h160" stroke="#d5dee7"/>
+<path d="M290 161.25h160" stroke="#556678"/>
+<path d="M290 105.0h160" stroke="#d5dee7"/>
+<polyline points="290.0,160.19 343.3333333333333,157.53 396.6666666666667,160.46 450.0,159.92" fill="none" stroke="#1261b4" stroke-width="2"/>
+<circle cx="290.0" cy="160.19" r="3.5" fill="#1261b4"/>
+<circle cx="343.3333333333333" cy="157.53" r="3.5" fill="#1261b4"/>
+<circle cx="396.6666666666667" cy="160.46" r="3.5" fill="#1261b4"/>
+<circle cx="450.0" cy="159.92" r="3.5" fill="#1261b4"/>
+<polyline points="290.0,158.70 343.3333333333333,253.51 396.6666666666667,264.51 450.0,273.51" fill="none" stroke="#ba4125" stroke-width="2"/>
+<circle cx="290.0" cy="158.70" r="3.5" fill="#ba4125"/>
+<circle cx="343.3333333333333" cy="253.51" r="3.5" fill="#ba4125"/>
+<circle cx="396.6666666666667" cy="264.51" r="3.5" fill="#ba4125"/>
+<circle cx="450.0" cy="273.51" r="3.5" fill="#ba4125"/>
+<polyline points="290.0,159.82 343.3333333333333,179.74 396.6666666666667,177.12 450.0,183.46" fill="none" stroke="#007864" stroke-width="2"/>
+<circle cx="290.0" cy="159.82" r="3.5" fill="#007864"/>
+<circle cx="343.3333333333333" cy="179.74" r="3.5" fill="#007864"/>
+<circle cx="396.6666666666667" cy="177.12" r="3.5" fill="#007864"/>
+<circle cx="450.0" cy="183.46" r="3.5" fill="#007864"/>
+<text x="575" y="91" text-anchor="middle" font-size="16" fill="#172f49">FHD</text>
+<text x="495.0" y="355" text-anchor="middle" font-size="14" fill="#172f49">1</text>
+<text x="548.3333333333334" y="355" text-anchor="middle" font-size="14" fill="#172f49">2</text>
+<text x="601.6666666666666" y="355" text-anchor="middle" font-size="14" fill="#172f49">4</text>
+<text x="655.0" y="355" text-anchor="middle" font-size="14" fill="#172f49">8</text>
+<path d="M495 330.0h160" stroke="#d5dee7"/>
+<path d="M495 273.75h160" stroke="#d5dee7"/>
+<path d="M495 217.5h160" stroke="#d5dee7"/>
+<path d="M495 161.25h160" stroke="#556678"/>
+<path d="M495 105.0h160" stroke="#d5dee7"/>
+<polyline points="495.0,161.39 548.3333333333334,161.28 601.6666666666666,161.30 655.0,161.70" fill="none" stroke="#1261b4" stroke-width="2"/>
+<circle cx="495.0" cy="161.39" r="3.5" fill="#1261b4"/>
+<circle cx="548.3333333333334" cy="161.28" r="3.5" fill="#1261b4"/>
+<circle cx="601.6666666666666" cy="161.30" r="3.5" fill="#1261b4"/>
+<circle cx="655.0" cy="161.70" r="3.5" fill="#1261b4"/>
+<polyline points="495.0,160.61 548.3333333333334,250.41 601.6666666666666,260.08 655.0,271.20" fill="none" stroke="#ba4125" stroke-width="2"/>
+<circle cx="495.0" cy="160.61" r="3.5" fill="#ba4125"/>
+<circle cx="548.3333333333334" cy="250.41" r="3.5" fill="#ba4125"/>
+<circle cx="601.6666666666666" cy="260.08" r="3.5" fill="#ba4125"/>
+<circle cx="655.0" cy="271.20" r="3.5" fill="#ba4125"/>
+<polyline points="495.0,160.83 548.3333333333334,170.97 601.6666666666666,170.25 655.0,173.89" fill="none" stroke="#007864" stroke-width="2"/>
+<circle cx="495.0" cy="160.83" r="3.5" fill="#007864"/>
+<circle cx="548.3333333333334" cy="170.97" r="3.5" fill="#007864"/>
+<circle cx="601.6666666666666" cy="170.25" r="3.5" fill="#007864"/>
+<circle cx="655.0" cy="173.89" r="3.5" fill="#007864"/>
+<text x="780" y="91" text-anchor="middle" font-size="16" fill="#172f49">4K</text>
+<text x="700.0" y="355" text-anchor="middle" font-size="14" fill="#172f49">1</text>
+<text x="753.3333333333334" y="355" text-anchor="middle" font-size="14" fill="#172f49">2</text>
+<text x="806.6666666666666" y="355" text-anchor="middle" font-size="14" fill="#172f49">4</text>
+<text x="860.0" y="355" text-anchor="middle" font-size="14" fill="#172f49">8</text>
+<path d="M700 330.0h160" stroke="#d5dee7"/>
+<path d="M700 273.75h160" stroke="#d5dee7"/>
+<path d="M700 217.5h160" stroke="#d5dee7"/>
+<path d="M700 161.25h160" stroke="#556678"/>
+<path d="M700 105.0h160" stroke="#d5dee7"/>
+<polyline points="700.0,161.57 753.3333333333334,161.47 806.6666666666666,161.06 860.0,162.41" fill="none" stroke="#1261b4" stroke-width="2"/>
+<circle cx="700.0" cy="161.57" r="3.5" fill="#1261b4"/>
+<circle cx="753.3333333333334" cy="161.47" r="3.5" fill="#1261b4"/>
+<circle cx="806.6666666666666" cy="161.06" r="3.5" fill="#1261b4"/>
+<circle cx="860.0" cy="162.41" r="3.5" fill="#1261b4"/>
+<polyline points="700.0,160.85 753.3333333333334,238.46 806.6666666666666,244.81 860.0,253.30" fill="none" stroke="#ba4125" stroke-width="2"/>
+<circle cx="700.0" cy="160.85" r="3.5" fill="#ba4125"/>
+<circle cx="753.3333333333334" cy="238.46" r="3.5" fill="#ba4125"/>
+<circle cx="806.6666666666666" cy="244.81" r="3.5" fill="#ba4125"/>
+<circle cx="860.0" cy="253.30" r="3.5" fill="#ba4125"/>
+<polyline points="700.0,161.05 753.3333333333334,154.53 806.6666666666666,150.98 860.0,154.36" fill="none" stroke="#007864" stroke-width="2"/>
+<circle cx="700.0" cy="161.05" r="3.5" fill="#007864"/>
+<circle cx="753.3333333333334" cy="154.53" r="3.5" fill="#007864"/>
+<circle cx="806.6666666666666" cy="150.98" r="3.5" fill="#007864"/>
+<circle cx="860.0" cy="154.36" r="3.5" fill="#007864"/>
+<text x="985" y="91" text-anchor="middle" font-size="16" fill="#172f49">8K</text>
+<text x="905.0" y="355" text-anchor="middle" font-size="14" fill="#172f49">1</text>
+<text x="958.3333333333334" y="355" text-anchor="middle" font-size="14" fill="#172f49">2</text>
+<text x="1011.6666666666666" y="355" text-anchor="middle" font-size="14" fill="#172f49">4</text>
+<text x="1065.0" y="355" text-anchor="middle" font-size="14" fill="#172f49">8</text>
+<path d="M905 330.0h160" stroke="#d5dee7"/>
+<path d="M905 273.75h160" stroke="#d5dee7"/>
+<path d="M905 217.5h160" stroke="#d5dee7"/>
+<path d="M905 161.25h160" stroke="#556678"/>
+<path d="M905 105.0h160" stroke="#d5dee7"/>
+<polyline points="905.0,161.15 958.3333333333334,161.10 1011.6666666666666,161.40 1065.0,163.60" fill="none" stroke="#1261b4" stroke-width="2"/>
+<circle cx="905.0" cy="161.15" r="3.5" fill="#1261b4"/>
+<circle cx="958.3333333333334" cy="161.10" r="3.5" fill="#1261b4"/>
+<circle cx="1011.6666666666666" cy="161.40" r="3.5" fill="#1261b4"/>
+<circle cx="1065.0" cy="163.60" r="3.5" fill="#1261b4"/>
+<polyline points="905.0,161.52 958.3333333333334,219.43 1011.6666666666666,225.19 1065.0,235.23" fill="none" stroke="#ba4125" stroke-width="2"/>
+<circle cx="905.0" cy="161.52" r="3.5" fill="#ba4125"/>
+<circle cx="958.3333333333334" cy="219.43" r="3.5" fill="#ba4125"/>
+<circle cx="1011.6666666666666" cy="225.19" r="3.5" fill="#ba4125"/>
+<circle cx="1065.0" cy="235.23" r="3.5" fill="#ba4125"/>
+<polyline points="905.0,160.73 958.3333333333334,149.05 1011.6666666666666,139.73 1065.0,143.34" fill="none" stroke="#007864" stroke-width="2"/>
+<circle cx="905.0" cy="160.73" r="3.5" fill="#007864"/>
+<circle cx="958.3333333333334" cy="149.05" r="3.5" fill="#007864"/>
+<circle cx="1011.6666666666666" cy="139.73" r="3.5" fill="#007864"/>
+<circle cx="1065.0" cy="143.34" r="3.5" fill="#007864"/>
+<text x="550" y="387" text-anchor="middle" font-size="14" fill="#172f49">Requested threads per build or run  •  Above 1× is faster than sequential</text>
+</g></svg>

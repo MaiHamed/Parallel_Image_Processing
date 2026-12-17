@@ -1,0 +1,9 @@
+method,tree_vectorization,median_ms,min_ms,max_ms,comparison
+sequential,on,11.37935,10.8285,13.0613,OK: identical
+sequential,off,37.19495,36.4019,37.8584,OK: identical
+gcc_auto,on,10.9997,10.7146,12.1875,OK: identical
+gcc_auto,off,37.22095,36.8037,38.3725,OK: identical
+gcc_hinted,on,149.25549999999998,145.1995,164.9989,OK: identical
+gcc_hinted,off,156.4959,154.9244,160.5812,OK: identical
+gcc_rows,on,5.429399999999999,4.3923,7.0918,OK: identical
+gcc_rows,off,11.324750000000002,10.6402,13.0117,OK: identical

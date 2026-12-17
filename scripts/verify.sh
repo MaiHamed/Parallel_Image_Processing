@@ -25,7 +25,7 @@ check() { # name, command...
 }
 
 verify_image() { # label, input.pgm
-  local label=$1 in=$2 T P b n
+  local label=$1 in=$2 T P b
   if ! bin/sequential "$in" tmp/ref.pgm >/dev/null 2>&1; then
     echo "== $label: sequential baseline failed, skipping"; fail=1; return
   fi
@@ -35,10 +35,10 @@ verify_image() { # label, input.pgm
     check "pthreads/$T"   bin/pthreads   "$in" tmp/out.pgm "$T"
     check "std_thread/$T" bin/std_thread "$in" tmp/out.pgm "$T"
   done
-  for b in bin/gcc_auto_*; do
+  for b in bin/gcc_auto_* bin/gcc_hinted_* bin/gcc_rows_*; do
     [ -x "$b" ] || continue
-    n=${b##*_}
-    check "gcc_auto/$n" "$b" "$in" tmp/out.pgm
+    b=${b%.exe}
+    check "${b#bin/}" "$b" "$in" tmp/out.pgm
   done
   if [ -x bin/mpi_sharpen ]; then
     for P in $MPI_PROCS; do

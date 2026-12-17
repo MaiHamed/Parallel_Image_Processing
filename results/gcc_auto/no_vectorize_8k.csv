@@ -1,0 +1,4 @@
+method,median_ms,min_ms,max_ms,comparison
+sequential,78.89645,67.0605,177.5579,OK: identical
+gcc_auto,72.091,55.7721,75.4448,OK: identical
+gcc_hinted,370.7454,343.1419,405.5383,OK: identical

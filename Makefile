@@ -30,18 +30,27 @@ pthreads: src/pthreads.cpp include/common.hpp
 std_thread: src/std_thread.cpp include/common.hpp
 	$(CXX) $(CXXFLAGS) -pthread $< -o $(BIN)/$@
 
-# GCC auto-parallelization: one binary per thread count -> bin/gcc_auto_<N>
-# The optimization reports are collected in results/gcc_autopar_report.txt
-gcc_auto: src/gcc_auto.cpp include/common.hpp
-	@mkdir -p $(BIN) results
-	@: > results/gcc_autopar_report.txt
-	@for n in $(GCC_AUTO_THREADS); do \
-	  echo "=== -ftree-parallelize-loops=$$n ===" >> results/gcc_autopar_report.txt; \
-	  $(CXX) $(OPT) -std=c++17 -Iinclude -ftree-parallelize-loops=$$n \
-	    -fopt-info-loop-optimized -fopt-info-loop-missed -fopenmp $< \
-	    -o $(BIN)/gcc_auto_$$n 2>&1 | grep 'gcc_auto.cpp' >> results/gcc_autopar_report.txt || true; \
-	done
-	@echo "GCC reports written to results/gcc_autopar_report.txt"
+# Separate reports retain diagnostics from the shared kernel in common.hpp.
+GCC_ROWS := $(addprefix rows-,$(GCC_AUTO_THREADS))
+GCC_BUILDS := $(foreach n,$(GCC_AUTO_THREADS),auto-$(n) hinted-$(n)) $(GCC_ROWS)
+gcc_auto: $(GCC_BUILDS)
+.PHONY: gcc_rows
+gcc_rows: $(GCC_ROWS)
+
+hinted-%: EXTRA_FLAGS = -DGCC_HINTED
+rows-%: EXTRA_FLAGS = -DGCC_ROWS
+$(GCC_BUILDS): COUNT = $(lastword $(subst -, ,$@))
+$(GCC_BUILDS): src/gcc_auto.cpp include/common.hpp FORCE
+	@mkdir -p $(BIN) results/gcc_auto
+	$(CXX) $(CXXFLAGS) $(EXTRA_FLAGS) -DGCC_AUTO_THREADS=$(COUNT) -ftree-parallelize-loops=$(COUNT) \
+	  -fopt-info-loop-optimized-missed=results/gcc_auto/$@.txt \
+	  -fdump-tree-parloops-details=results/gcc_auto/$@-details.txt \
+	  $< -o $(BIN)/gcc_$(subst -,_,$@)
+
+.PHONY: FORCE
+FORCE:
+
+sequential openmp pthreads: | dirs
 
 mpi: src/mpi_sharpen.cpp include/common.hpp
 	-$(MPICXX) $(CXXFLAGS) $< -o $(BIN)/mpi_sharpen || echo "MPI not found: install OpenMPI (see README)"
