@@ -5,6 +5,7 @@ results/*.csv
 results/*.png
 results/*.txt
 *.o
+*.exe
 .vscode/
 .DS_Store
 __pycache__/
