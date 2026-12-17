@@ -9,7 +9,6 @@ int main(int argc, char** argv) {
         return 1;
     }
 
-    // Set the number of threads
     int threads = argc > 3 ? std::atoi(argv[3]) : omp_get_max_threads();
 
     if (threads <= 0) {
@@ -22,7 +21,6 @@ int main(int argc, char** argv) {
 
     Image in, out;
 
-    // Read input image
     if (!read_pgm(argv[1], in)) {
         std::cerr << "cannot read input\n";
         return 1;
@@ -33,10 +31,8 @@ int main(int argc, char** argv) {
     const int w = in.w;
     const int h = in.h;
 
-    // Start timing
     Timer t;
 
-    // Parallelize image processing using OpenMP
     #pragma omp parallel for schedule(static)
     for (int y = 0; y < h; ++y) {
         sharpen_rows(
@@ -47,10 +43,8 @@ int main(int argc, char** argv) {
         );
     }
 
-    // Report execution time
     report("openmp", w, h, threads, t.ms());
 
-    // Save sharpened image
     if (!write_pgm(argv[2], out)) {
         std::cerr << "cannot write output\n";
         return 1;

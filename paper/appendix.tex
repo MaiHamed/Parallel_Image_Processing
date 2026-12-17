@@ -1,0 +1,155 @@
+%% Appendix: results reported by the individual team members (main1 / main2 only).
+\appendices
+\section{Results of the Individual Implementations}
+Each team member developed and benchmarked one implementation. This appendix reproduces
+their own outputs as provided, and lists the OpenMP and MPI results of the unified run in
+full. \textbf{Speedups are only comparable within one subsection}: the members' runs used
+different machines, builds and sequential baselines from each other and from Section~IV,
+so absolute times differ. The qualitative behaviour is the same everywhere: small images
+lose, large images gain, and gains flatten beyond four threads.
+
+\subsection{GCC automatic parallelization (Intel i9-10885H, Windows, GCC 16.2)}
+Measured in MSYS2 UCRT64 on 8 physical cores (16 logical), with the same protocol as
+Section~IV (2 warm-ups, median of 10). Fig.~\ref{fig:a-gcc-times} gives the combined run at four requested threads; these are
+the numbers cited under \emph{Replication} in Section~IV. Fig.~\ref{fig:a-gcc-reports}
+shows the compiler reports behind Table~\ref{tab:gcc}: V2 fails both dependence tests, V2b
+parallelizes the inner loop, and V2c parallelizes the outer loop. On this CPU GCC uses
+32-byte AVX2 vectors. Fig.~\ref{fig:a-gcc-chart} is an earlier sweep over 1--8 threads
+with the same three outcomes: V2 stays at 1\x, V2b collapses except at SD with $p=8$
+(serial fallback), and V2c gains only at 4K and 8K.
+
+\begin{figure*}[!t]
+\centering
+\begin{minipage}[b]{0.48\textwidth}\centering
+\includegraphics[width=\linewidth]{team/gcc_times_p4.jpg}\\[-1pt]{\footnotesize (a) median kernel time (ms)}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.48\textwidth}\centering
+\includegraphics[width=\linewidth]{team/gcc_speedup_p4.jpg}\\[-1pt]{\footnotesize (b) speedup over sequential}
+\end{minipage}
+\caption{GCC member, combined run at four requested threads (Intel i9-10885H). V2c reaches 1.55\x{} at 4K and 2.32\x{} at 8K; V2b (``GCC inner'') is 15--180\x{} slower than sequential.}
+\label{fig:a-gcc-times}
+\end{figure*}
+
+
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\colw]{team/gcc_reports.jpg}
+\caption{GCC member: \texttt{-fopt-info} and \texttt{parloops} report lines for the four-thread builds of V2 (\texttt{auto}), V2b (\texttt{hinted}) and V2c (\texttt{rows}).}
+\label{fig:a-gcc-reports}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\colw]{team/gcc_speedup_chart.jpg}
+\caption{GCC member: earlier sweep of all three GCC builds over 1--8 requested threads (log scale; above 1\x{} is faster than sequential).}
+\label{fig:a-gcc-chart}
+\end{figure}
+
+\subsection{POSIX threads}
+Measured on a machine with 8 physical cores and SMT (16 hardware threads); the CPU model
+was not reported. Fig.~\ref{fig:a-pt-design} shows the design used in Section~III-B: rows
+are split into contiguous blocks whose sizes differ by at most one, and only thread creation,
+sharpening and joining are timed. In Fig.~\ref{fig:a-pt-times}, sequential code is fastest
+from SD to Full HD at every thread count. Four threads are best at 4K (1.19\x) and 8K
+(1.96\x, Fig.~\ref{fig:a-pt-speedup}a), and 16 SMT threads bring no further gain. One worker
+already costs about 0.2\,ms more than sequential code at SD, the price of creating a thread
+on this system, so efficiency (Fig.~\ref{fig:a-pt-speedup}b) is low on small images.
+Fig.~\ref{fig:a-pt-demo} runs the same design on a real DIV2K photograph ($2040\times1644$):
+1.09\x{} with four workers and zero differing pixels. That demo uses a different program and
+build, so its times are not comparable with the benchmark.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\colw]{team/pthreads_design.jpg}
+\caption{Pthreads member: program structure for 9 rows and 4 workers. The input is shared and read-only; each worker writes only its own rows.}
+\label{fig:a-pt-design}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\colw]{team/pthreads_times.jpg}
+\caption{Pthreads member: median kernel time (ms) by image and worker threads; shaded is the fastest in each row. 16 threads run on 8 physical cores.}
+\label{fig:a-pt-times}
+\end{figure}
+
+\begin{figure*}[!t]
+\centering
+\begin{minipage}[b]{0.40\textwidth}\centering
+\includegraphics[width=\linewidth]{team/pthreads_speedup.jpg}\\[-1pt]{\footnotesize (a) speedup (log scale)}
+\end{minipage}\hspace{0.06\textwidth}
+\begin{minipage}[b]{0.40\textwidth}\centering
+\includegraphics[width=\linewidth]{team/pthreads_efficiency.jpg}\\[-1pt]{\footnotesize (b) parallel efficiency}
+\end{minipage}
+\caption{Pthreads member: speedup and efficiency by image size and worker threads; only 4K and 8K exceed 1\x. The shaded band (16 threads) uses SMT on 8 physical cores.}
+\label{fig:a-pt-speedup}
+\end{figure*}
+
+
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\colw]{team/pthreads_demo_real_image.jpg}
+\caption{Pthreads member: interactive demo on a real photograph (Windows, winpthreads), with a pixel-by-pixel check against sequential output.}
+\label{fig:a-pt-demo}
+\end{figure}
+
+\subsection{C++ \texttt{std::thread}}
+The member reported speedups for 1--8 threads; the sequential times and CPU were not
+reported. Fig.~\ref{fig:a-std} shows the same pattern as Pthreads: below 1\x{} from SD to
+Full HD, 1.25--1.44\x{} at 4K with two or more threads, and up to 1.84\x{} at 8K.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=\colw]{team/stdthread_speedup.jpg}
+\caption{\texttt{std::thread} member: speedup over the member's own sequential baseline.}
+\label{fig:a-std}
+\end{figure}
+
+\subsection{OpenMP (unified run, Apple M3)}
+The OpenMP results are those of the unified run in Section~IV. Table~\ref{tab:a-omp} lists
+every resolution. The single \texttt{\#pragma omp parallel for} gains from HD upward and
+peaks at 3.21\x{} at 8K with eight threads.
+
+\begin{table}[!htb]
+\caption{OpenMP: median kernel time in ms (speedup over V1)}
+\label{tab:a-omp}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Image & V1 & $p=1$ & $p=2$ & $p=4$ & $p=8$\\
+\midrule
+SD & 0.040 & 0.043 (0.93) & 0.049 (0.82) & 0.054 (0.73) & 0.101 (0.40) \\
+HD & 0.116 & 0.119 (0.97) & 0.093 (1.24) & 0.080 (1.45) & 0.113 (1.03) \\
+Full HD & 0.261 & 0.262 (1.00) & 0.172 (1.52) & 0.145 (1.79) & 0.181 (1.44) \\
+4K & 1.104 & 1.105 (1.00) & 0.644 (1.71) & 0.397 (2.78) & 0.415 (2.66) \\
+8K & 4.811 & 5.120 (0.94) & 2.599 (1.85) & 1.771 (2.72) & 1.500 (3.21) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{MPI (unified run, Apple M3)}
+The MPI results are likewise from the unified run, with scatter, halo exchange and gather
+included in the time. Table~\ref{tab:a-mpi} shows that one process is already slower than
+V1, and that every additional process adds milliseconds of communication cost that this
+short kernel cannot recover (Section~IV-F).
+
+\begin{table}[!htb]
+\caption{MPI: median time in ms including communication (speedup over V1)}
+\label{tab:a-mpi}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Image & V1 & $p=1$ & $p=2$ & $p=4$ & $p=8$\\
+\midrule
+SD & 0.040 & 0.050 (0.80) & 3.811 (0.01) & 5.402 (0.01) & 8.066 (0.01) \\
+HD & 0.116 & 0.141 (0.82) & 4.548 (0.03) & 5.401 (0.02) & 9.569 (0.01) \\
+Full HD & 0.261 & 0.314 (0.83) & 4.662 (0.06) & 6.248 (0.04) & 11.62 (0.02) \\
+4K & 1.104 & 1.502 (0.73) & 4.720 (0.23) & 5.994 (0.18) & 11.57 (0.10) \\
+8K & 4.811 & 7.046 (0.68) & 10.86 (0.44) & 17.60 (0.27) & 29.06 (0.17) \\
+\bottomrule
+\end{tabular}
+\end{table}
+

@@ -1,5 +1,3 @@
-// Generates a deterministic synthetic grayscale PGM test image (gradients + shapes + noise).
-// Usage: gen_image <width> <height> <out.pgm>
 #include "common.hpp"
 #include <cmath>
 int main(int argc, char** argv) {

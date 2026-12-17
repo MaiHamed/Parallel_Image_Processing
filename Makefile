@@ -1,16 +1,10 @@
-# NOTE: on macOS, plain g++ is Apple clang (no -fopenmp, no -ftree-parallelize-loops).
-# Install GCC (brew install gcc) and run:  make CXX=g++-14
 CXX      ?= g++
 MPICXX   ?= mpicxx
 
-# One shared optimization flag set for EVERY version (as promised in the proposal),
-# so speedups isolate thread-level parallelism.
 OPT      := -O3 -march=native
 CXXFLAGS := $(OPT) -std=c++17 -Wall -Wextra -Iinclude
 BIN      := bin
 
-# One gcc_auto binary per thread count (-ftree-parallelize-loops fixes it at compile time).
-# =1 does not parallelize anything, so it is effectively the sequential reference.
 GCC_AUTO_THREADS ?= 1 2 4 8 16
 
 all: dirs sequential openmp pthreads std_thread gcc_auto tools mpi
@@ -30,7 +24,6 @@ pthreads: src/pthreads.cpp include/common.hpp
 std_thread: src/std_thread.cpp include/common.hpp
 	$(CXX) $(CXXFLAGS) -pthread $< -o $(BIN)/$@
 
-# Separate reports retain diagnostics from the shared kernel in common.hpp.
 GCC_ROWS := $(addprefix rows-,$(GCC_AUTO_THREADS))
 GCC_BUILDS := $(foreach n,$(GCC_AUTO_THREADS),auto-$(n) hinted-$(n)) $(GCC_ROWS)
 gcc_auto: $(GCC_BUILDS)

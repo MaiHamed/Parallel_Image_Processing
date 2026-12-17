@@ -93,6 +93,30 @@ run `python3 scripts/benchmark_gcc.py --cores 8 --rows` after the build above,
 then `python3 scripts/plot_gcc.py --rows`. These results go in
 `results/gcc_auto/rows/`. To build only the outer-loop variant use `make gcc_rows`.
 
+## Phase II paper: final unified run
+The [final paper](paper/main.pdf) ([LaTeX source](paper/main.tex)) uses one run of
+all seven versions on one machine (Apple M3, GCC 16.2, Open MPI 5.0.11). The results are in
+[results/final/](results/final/): 533 correctness checks in `checks.csv`, timings in
+`runs.csv` and `summary.csv`, a phase profile, GCC reports in `gcc_reports/`, and
+libgomp symbol checks.
+
+```bash
+make CXX=g++-16 sequential openmp pthreads std_thread tools gcc_auto
+OMPI_CXX=g++-16 mpicxx -O3 -march=native -std=c++17 -Iinclude src/mpi_sharpen.cpp -o bin/mpi_sharpen
+# optional SIMD control: same sources with -fno-tree-vectorize into bin/novec/
+python3 scripts/final_benchmark.py --novec bin/novec
+python3 scripts/plot_final.py           # figures -> paper/figures/
+g++-16 -O3 -march=native -std=c++17 -Iinclude tools/profile_phases.cpp -o bin/profile_phases
+bin/profile_phases images/8k.pgm 21     # read/copy/sharpen/write breakdown
+cd paper && tectonic main.tex           # builds paper/main.pdf
+```
+
+On macOS, `make` writes GCC reports into `results/gcc_auto/`, which overwrites the
+committed Windows reports. Restore them with `git checkout -- results/gcc_auto`.
+If Homebrew GCC fails with `_bounds.h: No such file or directory`, the Command Line Tools
+SDK is older than the one GCC was built against. Update the Command Line Tools, or add
+`-idirafter <dir>` pointing to a stub `_bounds.h` that defines the `_LIBC_*` macros as empty.
+
 ## Metrics
 - **Speedup** = T_sequential / T_parallel
 - **Efficiency** = Speedup / number of threads (or processes)

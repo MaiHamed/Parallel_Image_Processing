@@ -1,4 +1,3 @@
-"""Paired 8K control with GCC tree vectorization on and off, four requested threads."""
 import csv
 import statistics
 import subprocess

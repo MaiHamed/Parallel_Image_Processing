@@ -1,7 +1,4 @@
 #!/usr/bin/env bash
-# Verifies every implementation produces output identical to the sequential baseline.
-# Tests: (1) tiny / odd-shaped images (fewer rows than threads, etc.), (2) every benchmark resolution.
-# Set FULL_RES=0 to skip 4K/8K for a quick run.
 set -u
 cd "$(dirname "$0")/.."
 mkdir -p tmp
@@ -11,7 +8,7 @@ MPI_PROCS=${MPI_PROCS:-"1 2 3 4"}
 FULL_RES=${FULL_RES:-1}
 fail=0
 
-check() { # name, command...
+check() {
   local name=$1; shift
   local out
   rm -f tmp/out.pgm
@@ -24,7 +21,7 @@ check() { # name, command...
   [[ "$out" == OK* ]] || fail=1
 }
 
-verify_image() { # label, input.pgm
+verify_image() {
   local label=$1 in=$2 T P b
   if ! bin/sequential "$in" tmp/ref.pgm >/dev/null 2>&1; then
     echo "== $label: sequential baseline failed, skipping"; fail=1; return

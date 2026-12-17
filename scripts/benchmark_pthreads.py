@@ -1,20 +1,3 @@
-#!/usr/bin/env python3
-"""Benchmark of the POSIX Threads version against the sequential baseline. Linux / WSL only,
-standard library only. Nothing is written inside the repository.
-
-  python3 scripts/benchmark_pthreads.py --out <results folder>
-  python3 scripts/benchmark_pthreads.py --out <results folder> --sessions main
-
-Sessions (each has its own sequential baseline and its own raw CSV):
-  main       sequential, pthreads, openmp on the five synthetic images  -> primary results
-  replicate  the same again with another random order                   -> reproducibility check
-  scalar     sequential, pthreads built with -fno-tree-vectorize        -> threads without SIMD
-  real       sequential, pthreads on one DIV2K photograph               -> real-image check
-
-Protocol: every round runs each configuration once, in random order. Rounds 1-2 are warm-up,
-rounds 3-12 are measured. Nothing is pinned. Every output is compared with the sequential
-reference, outside the timed region. The time is the one printed by the program itself.
-"""
 import argparse
 import datetime
 import hashlib
@@ -38,7 +21,7 @@ MAX_ATTEMPTS = 3
 REAL_IMAGE = "datasets/DIV2K/PGM/0001.pgm"
 SCALAR_OPT = "-O3 -march=native -fno-tree-vectorize"
 
-SESSIONS = {   # name: (raw file, random seed, parallel methods, OPT override, images)
+SESSIONS = {
     "main": ("pthreads_raw_results.csv", 444, ["pthreads", "openmp"], None, "synthetic"),
     "replicate": ("replicate_raw_results.csv", 445, ["pthreads", "openmp"], None, "synthetic"),
     "scalar": ("scalar_raw_results.csv", 446, ["pthreads"], SCALAR_OPT, "synthetic"),
@@ -60,7 +43,6 @@ def sha256(data):
 
 
 def source_hash(name):
-    """Hash with LF line endings, so Windows and Linux checkouts give the same value."""
     return sha256(read(os.path.join(ROOT, name)).replace(b"\r\n", b"\n"))
 
 
@@ -73,7 +55,6 @@ def output_of(*command):
 
 
 def build(work, opt):
-    """Builds in a temporary LF copy with the project's own Makefile."""
     folder = tempfile.mkdtemp(prefix="build_", dir=work)
     for name in ["Makefile", "include", "src", "tools"]:
         source, target = os.path.join(ROOT, name), os.path.join(folder, name)
@@ -94,12 +75,11 @@ def build(work, opt):
 
 
 def prepare_images(kind, bin_folder, shm):
-    """Returns [(label, path, width, height)]."""
     if kind == "real":
         path = os.path.join(shm, "real.pgm")
         shutil.copy(os.path.join(ROOT, REAL_IMAGE), path)
         found = re.match(rb"P5\n(\d+) (\d+)\n255\n", read(path))
-        if not found:   # e.g. header changed by Git line-ending conversion
+        if not found:
             sys.exit(f"{REAL_IMAGE} is damaged")
         images = [("DIV2K-0001", path, int(found[1]), int(found[2]))]
     else:
@@ -115,12 +95,9 @@ def prepare_images(kind, bin_folder, shm):
 
 
 def run_once(command, out, method, w, h, threads, reference):
-    """Runs one program. Returns (result fields, failure reason or '')."""
     env = {k: v for k, v in os.environ.items() if not k.startswith(("OMP_", "GOMP_"))}
     if os.path.exists(out):
         os.remove(out)
-    # The shared Timer uses the system clock. Comparing it with the monotonic clock
-    # around the run shows whether the system clock was stepped meanwhile.
     before = time.time_ns() - time.monotonic_ns()
     try:
         r = subprocess.run(command, capture_output=True, text=True, timeout=60, env=env)

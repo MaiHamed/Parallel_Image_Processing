@@ -1,0 +1,467 @@
+%% ------------------------------------------------------------------ cover page
+\begin{titlepage}
+\centering
+\vspace*{2.2cm}
+{\large\textbf{Ain Shams University}}\\[2pt]
+Faculty of Engineering\\
+Computer and Systems Engineering Department\\
+CHEP --- Fall 2026\\[1.6cm]
+{\large CSE444: Parallel and Distributed Algorithms}\\[3pt]
+Phase II: Final Term Paper\\[1.0cm]
+\rule{0.75\linewidth}{0.4pt}\\[8pt]
+{\LARGE\bfseries Can the Compiler Do It Alone?\\[4pt]
+\Large Automatic versus Explicit Parallelization of\\ Image Sharpening on a Multicore CPU}\\[6pt]
+\rule{0.75\linewidth}{0.4pt}\\[1.2cm]
+\textbf{Team 6}\\[4pt]
+\begin{tabular}{ll}
+\toprule
+\textbf{Name} & \textbf{ID}\\
+\midrule
+Youssef Gamal & 23P0382\\
+Nourhan Hesham & 23P0442\\
+Mai Hamed & 23P0261\\
+Maryam Hamdy & 23P0260\\
+Hania Mahrouse & 23P0033\\
+\bottomrule
+\end{tabular}
+\vfill
+Submitted to: Dr.\ Islam Tharwat Abdel Halim\\[4pt]
+17 December 2026
+\vspace*{1.5cm}
+\end{titlepage}
+
+%% ------------------------------------------------------------------ paper
+\title{Can the Compiler Do It Alone? Automatic versus Explicit Parallelization of Image Sharpening on a Multicore CPU}
+
+\author{\IEEEauthorblockN{Youssef Gamal, Nourhan Hesham, Mai Hamed, Maryam Hamdy, Hania Mahrouse}
+\IEEEauthorblockA{\textit{Computer and Systems Engineering Department, Faculty of Engineering, Ain Shams University}, Cairo, Egypt}}
+
+\maketitle
+
+\begin{abstract}
+Image sharpening is a textbook DOALL stencil: every output pixel is independent. It
+should be an easy case for a parallelizing compiler, but whether a production compiler
+actually parallelizes a realistic C++ version has to be tested. We compare GCC~16's
+automatic parallelizer (\texttt{-ftree-parallelize-loops}) with explicit OpenMP,
+POSIX threads, \texttt{std::thread} and MPI on an 8-core Apple~M3, using images from
+SD to 8K. All versions produced bit-identical output in 533 comparisons. The result
+depends on how the code is written. With the team's original pointer-based kernel,
+GCC parallelizes nothing (1.00\x{}). With \texttt{\_\_restrict\_\_} it parallelizes the
+\emph{inner} loop, and the resulting fork/join per row makes the 8K kernel
+\textbf{24\x{} slower}. When the same arithmetic is written with two-dimensional
+subscripts, GCC proves the row loop independent and reaches \textbf{3.34\x{}} at 8K,
+statistically tied with hand-written OpenMP (3.21\x{}) and Pthreads (3.54\x{}). Two
+limits, not the parallelizer, cap every version: the vectorized kernel is
+memory-bandwidth-bound (without SIMD the same code scales to 4.76\x{}), and the kernel
+is only 23.5\% of the end-to-end program time.
+\end{abstract}
+
+\begin{IEEEkeywords}
+automatic parallelization, GCC, OpenMP, MPI, data dependence analysis, stencil, image sharpening
+\end{IEEEkeywords}
+
+%% ======================================================================
+\section{Introduction}
+Sharpening emphasizes edges by subtracting a discrete Laplacian from an image~\cite{gonzalez}.
+Each output pixel depends only on a $3\times3$ neighbourhood, so the cost grows linearly
+with resolution: an 8K frame has 33.2~million pixels. Sequential code processes them on
+one core while the other cores stay idle.
+
+There are two ways to use those cores. With \emph{explicit} parallelization the programmer
+marks the parallel loop (OpenMP~\cite{openmp}), or creates threads or processes
+(Pthreads~\cite{posix}, MPI~\cite{mpi}), and is responsible for correctness. With
+\emph{automatic} parallelization the compiler must itself prove, through alias and
+dependence analysis, that iterations can run concurrently~\cite{midkiff,kennedy}. Because
+these analyses are conservative, any interaction the compiler cannot rule out counts as a
+dependence and keeps the loop sequential~\cite{midkiff}.
+
+Our Phase~I proposal asked whether, why and how effectively GCC parallelizes such a
+filter compared with sequential and OpenMP versions. This paper answers that question
+and broadens the comparison to every common CPU model of parallelism. Our contributions:
+\begin{itemize}
+\item Seven implementations of one kernel (sequential, three GCC builds, OpenMP,
+Pthreads, \texttt{std::thread}, MPI). They share arithmetic, borders and flags, and
+produced identical output in all 533 comparisons.
+\item A diagnosis of the compiler's decisions from its reports. A linearized subscript
+with a symbolic row stride blocks the row loop. \texttt{\_\_restrict\_\_} alone yields
+a harmful inner-loop parallelization. Two-dimensional subscripts let GCC parallelize
+the outer loop with no directive.
+\item A controlled performance study (5 resolutions, 1--8 threads, 2~warm-ups and
+10~interleaved runs per configuration). It shows that automatic parallelization can
+match explicit threading here, and it separates SIMD, threading, memory bandwidth and
+I/O effects.
+\end{itemize}
+
+%% ======================================================================
+\section{Related Work}
+\emph{Parallelizing compilers.} Polaris~\cite{polaris} and SUIF~\cite{suif} showed in
+the 1990s that interprocedural dependence analysis, privatization and reduction
+recognition can parallelize real Fortran programs. SUIF improved about half of the
+NAS and SPECfp95 codes~\cite{suif}. The underlying theory of dependence tests,
+distance vectors and the DOALL condition is collected in~\cite{kennedy,midkiff}.
+These successes relied on Fortran arrays, whose declared shape exposes every subscript.
+C and C++ code usually reaches the compiler through pointers and flattened
+\texttt{y*W+x} indices instead. The \emph{product} of a loop index and a run-time
+width is non-affine, which defeats exact dependence tests~\cite{midkiff}. Our results
+show that this difference matters.
+
+\emph{Polyhedral approaches.} PLuTo~\cite{pluto} generates tiled OpenMP code from affine
+loop nests. GRAPHITE~\cite{graphite} and Polly~\cite{polly} bring the polyhedral model
+into GCC and LLVM. They require static control parts with affine accesses, the same
+property our V2c rewrite restores. GCC's default parallelizer, \texttt{parloops}, is
+lighter: it applies classical dependence tests to individual loops and inserts
+\texttt{GOMP\_parallel} calls into libgomp~\cite{gccman}.
+
+\emph{How well production compilers do.} Maleki \emph{et al.}~\cite{maleki} found that
+GCC, ICC and XLC vectorized only 45--71\% of a synthetic loop suite and few loops in real
+applications. Their study covers vectorization. Our study applies the same question to
+thread-level parallelization and finds that small source idioms decide the outcome.
+
+\emph{Stencils and images.} Halide~\cite{halide} showed that image pipeline performance
+depends on how parallelism and locality are scheduled, not only on whether parallelism
+exists. Datta \emph{et al.}~\cite{datta} showed that low arithmetic-intensity stencils on
+multicores are bounded by memory bandwidth, the regime that the Roofline
+model~\cite{roofline} formalizes. Amdahl's law~\cite{amdahl} bounds the end-to-end gain
+when only part of a program is parallel. We use both models to explain why our four
+good versions converge to the same ceiling.
+
+%% ======================================================================
+\section{Proposed Solution}
+\subsection{Kernel and dependence structure}
+The input $f$ is a row-major 8-bit grayscale image of height $H$ and width $W$. For every
+interior pixel
+\begin{equation}
+g(y,x)=\mathrm{clamp}\big(5f(y,x)-f(y\pm1,x)-f(y,x\pm1)\big),
+\end{equation}
+with $\mathrm{clamp}(v)=\min(\max(v,0),255)$, the kernel $[0,-1,0;-1,5,-1;0,-1,0]$ of
+Phase~I. The one-pixel border is copied unchanged. Because the filter writes into a
+separate output buffer, each iteration writes a distinct element and reads only the input.
+There are no flow, anti or output dependences, so the row loop is DOALL~\cite{kennedy}.
+Filtering in place would create flow dependences with distances $(0,1)$ and $(1,0)$, so
+all versions use two buffers.
+
+\subsection{Seven implementations}
+Table~\ref{tab:impl} summarizes the versions. All of them call the same pixel arithmetic
+from a shared header, are built with GCC~16.2 at \texttt{-O3 -march=native}, and time only
+the sharpening step. Single-core SIMD vectorization is therefore present in all of them,
+and speedups isolate parallel execution. The four explicit versions all split rows into
+contiguous blocks, one block per thread or process.
+
+\begin{table}[t]
+\caption{Implementations: who guarantees independence and how work is divided}
+\label{tab:impl}
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Version & Independence asserted by & Work split\\
+\midrule
+V1 Sequential & --- & one core\\
+V2 GCC original & compiler (must prove) & chosen by GCC\\
+V2b GCC + \texttt{restrict} & compiler + alias hint & chosen by GCC\\
+V2c GCC 2-D rows & compiler + 2-D indices & chosen by GCC\\
+V3 OpenMP & programmer (\texttt{omp for}) & static row blocks\\
+Pthreads & programmer & $p$ row blocks\\
+\texttt{std::thread} & programmer & $p$ row blocks\\
+MPI & programmer & $p$ ranks + halos\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{V3 OpenMP} wraps the row loop in \texttt{\#pragma omp parallel for
+schedule(static)}. \emph{Pthreads} and \emph{\texttt{std::thread}} create $p$ workers,
+each running the shared row routine on a block whose size differs from the others by at
+most one row, and join them. Thread creation is inside the timed region. \emph{MPI} uses
+distributed memory. Rank~0 reads the image, \texttt{MPI\_Scatterv} distributes row
+blocks, each rank exchanges one halo row with each neighbour by
+\texttt{MPI\_Sendrecv}, sharpens its block, and \texttt{MPI\_Gatherv} collects the result.
+Communication is part of the reported time.
+
+\subsection{Getting GCC to parallelize the filter: V2, V2b, V2c}
+\emph{V2} is the unchanged sequential source compiled with
+\texttt{-ftree-parallelize-loops=$p$}. The thread count is fixed at compile time, so
+one binary is built per $p$. We read the results of \texttt{-fopt-info-loop} and
+\texttt{-fdump-tree-parloops-details}, summarized in Table~\ref{tab:gcc}.
+
+\begin{table}[t]
+\caption{What GCC 16.2 decided (identical on Apple M3 and Intel i9; $p=4$ reports)}
+\label{tab:gcc}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}p{0.9cm}p{3.6cm}p{3.6cm}@{}}
+\toprule
+Build & Row loop $y$ & Column loop $x$\\
+\midrule
+V2 & FAILED: \emph{cannot analyze data dependencies} (border \texttt{memcpy} clobbers memory) & FAILED: \emph{dependencies across iterations} (\texttt{in}/\texttt{out} may alias); vectorized with run-time alias check\\
+V2b & FAILED: \emph{dependencies across iterations}; access $\{\{1,+,W\}_1,+,1\}_2$, conflict \texttt{scev\_not\_known} & \textbf{parallelized} (``parallelizing inner loop'') if $W-3>198/398/798$ for $p=2/4/8$\\
+V2c & \textbf{parallelized} (``parallelizing outer loop 1'') & vectorized (NEON on M3, AVX2 on i9)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+GCC rejects both loops of V2. The row loop calls \texttt{memcpy} for the border rows, which
+the analysis cannot model. The column loop reads from \texttt{in} and writes to
+\texttt{out}, two \texttt{uint8\_t*} pointers that may alias. The vectorizer handles
+the same uncertainty by \emph{versioning}: it emits a run-time overlap check and a
+vector path. \texttt{parloops} does not do this, so V2 stays sequential.
+
+\emph{V2b} adds only semantics-preserving hints, as Phase~I planned. It declares both
+pointers \texttt{\_\_restrict\_\_} and moves the border copy outside the loop. GCC then
+proves the \emph{column} loop independent but still rejects the row loop. Its access
+function $\{\{1,+,W\}_1,+,1\}_2$ advances by the run-time width $W$ per row and by 1 per
+column. Without a proof that $x<W$, the test cannot show that row $y$ never touches row
+$y+1$. The parallel region therefore sits \emph{inside} the row loop and is entered once
+per row, 4,318 times for an 8K image. GCC also inserts a run-time profitability guard
+$W-3>198,398,798$ for $p=2,4,8$. An SD image ($W=640$) therefore takes the parallel path
+at $p\le4$ and the serial path at $p=8$.
+
+\emph{V2c} keeps the same arithmetic and buffers but reinterprets them as arrays of rows
+with GCC's variable-length array extension (Listing~\ref{lst:v2c}). Each access now has
+two affine subscripts $[y][x]$ instead of one product. The dependence test separates
+them and proves the row loop DOALL. GCC parallelizes the \emph{outer} loop and still
+vectorizes the inner one. No directive or thread code appears in the source.
+
+\begin{lstlisting}[language=C++,caption={V2c: the only change is how the buffers are indexed.},label=lst:v2c,captionpos=b]
+void sharpen_by_rows(const uint8_t* __restrict__ in,
+                     uint8_t* __restrict__ out, int w, int h) {
+  using Row = uint8_t[w];
+  const auto* src = reinterpret_cast<const Row*>(in);
+  auto* dst = reinterpret_cast<Row*>(out);
+  for (int y = 1; y < h - 1; ++y)
+    for (int x = 1; x < w - 1; ++x)
+      dst[y][x] = clamp8(5*src[y][x] - src[y][x-1] - src[y][x+1]
+                         - src[y-1][x] - src[y+1][x]);
+}
+\end{lstlisting}
+
+The binaries confirm the reports. All three GCC builds link libgomp, but V2 contains no
+call to \texttt{GOMP\_parallel}, while V2b and V2c each contain one.
+
+%% ======================================================================
+\section{Evaluation and Results}
+\subsection{Setup and methodology}
+\emph{Platform.} Apple M3 (4 performance + 4 efficiency cores, 16\,MB L2 on the
+performance cluster, 8\,GB unified LPDDR5), macOS~15.2, Homebrew GCC~16.2.0 with libgomp,
+Open MPI~5.0.11 (compiled through GCC). \emph{Inputs.} Deterministic synthetic grayscale
+images (gradients, checkerboard, noise) at SD $640{\times}480$, HD $1280{\times}720$,
+Full HD $1920{\times}1080$, 4K $3840{\times}2160$ and 8K $7680{\times}4320$. A buffer grows
+from 0.31 to 33.2\,MB. \emph{Protocol.} Each configuration has 2 discarded warm-up
+launches and 10 measured launches. Every launch is a fresh process that reports only
+the kernel time. Measured launches are interleaved round-robin in shuffled order, so
+drift in machine state does not favour one method. We report the median $T_p$, the
+speedup $S(p)=T_s/T_p$, the efficiency $E(p)=S(p)/p$, and the single-thread overhead
+$T_1/T_s-1$. Thread counts are $p\in\{1,2,4,8\}$, bounded by the 8 physical cores.
+$p=16$ was used only in correctness tests.
+
+\emph{Departures from the proposal.} (i)~The team chose dependency-free grayscale PGM
+($C=1$) rather than RGB PNG through OpenCV. The dependence structure is unchanged.
+(ii)~\texttt{perf}, \texttt{gprof} and VTune are unavailable on macOS. We replaced them
+with an in-process phase profiler, per-process CPU time from \texttt{getrusage}, and
+inspection of the binaries' symbols. (iii)~libgomp cannot pin threads on macOS
+(\texttt{OMP\_PLACES} is empty), so the OS decides which threads run on efficiency
+cores. (iv)~We added Pthreads, \texttt{std::thread}, MPI and the V2c variant.
+
+\subsection{Profiling and correctness (O1, O2)}
+The phase profiler ran the sequential program 21 times per image. At 8K the median
+times are 5.89\,ms to read, 1.95\,ms to copy the buffer, 4.50\,ms to sharpen and
+6.78\,ms to write. Sharpening is the only compute loop, and the only loop worth
+parallelizing, yet it is only \textbf{23.5\%} of the end-to-end time (18.3\% at
+Full HD). By Amdahl's law~\cite{amdahl}, the best kernel speedup we measured (3.54\x{})
+can make the whole program at most $1/(0.765+0.235/3.54)=1.20\times$ faster. This is why
+we, like the proposal, time the kernel alone.
+
+Every version was compared pixel by pixel with V1 on 8 edge-case shapes ($1{\times}1$,
+$1{\times}9$, $19{\times}2$, $3{\times}3$, $17{\times}4$, $4{\times}40$, $33{\times}9$,
+$800{\times}600$, including more threads than rows) and on all five benchmark images.
+The runtime-threaded versions used $p\in\{1,2,3,4,7,8,16\}$, the GCC builds
+$p\in\{1,2,4,8,16\}$ and MPI $p\in\{1,2,3,4,8\}$. All \textbf{533 comparisons were
+identical}, with zero differing pixels.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{speedup_threads.pdf}
+\caption{Kernel speedup over V1 versus threads/processes (log--log; median of 10). The
+four row-parallel versions, including automatic GCC~V2c, lie on top of each other.
+GCC~V2 stays at 1\x. GCC~V2b and MPI are \emph{slower} than sequential.}
+\label{fig:speedup}
+\end{figure*}
+
+\begin{table}[t]
+\caption{8K kernel time in ms (speedup in parentheses); median of 10, V1 = 4.81\,ms}
+\label{tab:8k}
+\centering\footnotesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Method & $p=1$ & $p=2$ & $p=4$ & $p=8$\\
+\midrule
+OpenMP (V3)  & 5.12 (0.94) & 2.60 (1.85) & 1.77 (2.72) & 1.50 (3.21)\\
+Pthreads     & 4.91 (0.98) & 2.57 (1.87) & 1.47 (3.28) & 1.36 (\textbf{3.54})\\
+\texttt{std::thread} & 4.94 (0.97) & 2.67 (1.80) & 1.75 (2.74) & 1.46 (3.30)\\
+GCC V2       & 4.86 (0.99) & 4.85 (0.99) & 5.17 (0.93) & 4.80 (1.00)\\
+GCC V2b      & 4.84 (0.99) & 34.85 (0.14) & 62.34 (0.08) & 116.55 (0.04)\\
+GCC V2c      & 5.14 (0.94) & 2.53 (\textbf{1.90}) & 1.71 (2.81) & 1.44 (3.34)\\
+MPI          & 7.05 (0.68) & 10.86 (0.44) & 17.60 (0.27) & 29.06 (0.17)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Speedup: automatic versus explicit (O3, O4)}
+Fig.~\ref{fig:speedup} and Table~\ref{tab:8k} give the central result. \textbf{The
+automatically parallelized V2c performs like the hand-written versions.} At 8K it reaches
+1.90\x{}, 2.81\x{} and 3.34\x{} at $p=2,4,8$, against 3.21\x{} for OpenMP, 3.30\x{} for
+\texttt{std::thread} and 3.54\x{} for Pthreads at $p=8$. At 4K the four range from 2.56\x{}
+to 2.88\x{}. These differences are smaller than the run-to-run spread: at 8K the
+interquartile range is 21--48\% of the median for these methods. We therefore do not rank
+them. Their identical strategy (static contiguous row blocks) explains why they match.
+Once GCC proves the row loop independent, it generates in effect what the OpenMP
+programmer wrote.
+
+The other two GCC builds show how much depends on the source idiom. V2 is never
+parallelized. Its speedup is 0.93--1.02\x{} everywhere, within noise of V1, which
+confirms that it benefits only from vectorization. V2b, the \emph{hinted} build, is the
+worst version: 0.14\x{}, 0.08\x{} and 0.04\x{} at $p=2,4,8$. Dividing its excess time over
+the 4,318 rows gives 7, 13 and 26\,$\mu$s per parallel region. That is many times the
+$\approx$1.1\,$\mu$s of work per row, and the cost grows linearly with $p$. A slow
+fork/join in libgomp's macOS port would fit this pattern. Fig.~\ref{fig:heat} shows that
+V2b's serial fallback is visible at SD with $p=8$ (1.00\x{}), where the guard $W-3>798$
+fails.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{speedup_heatmap.pdf}
+\caption{Speedup of every method at every resolution for $p=4$ and $p=8$ (diverging
+scale centred on 1\x: blue faster, red slower than V1). Parallel versions lose on SD at
+every $p$. V2c tracks OpenMP across all sizes.}
+\label{fig:heat}
+\end{figure*}
+
+\subsection{Scalability across sizes and threads (O5)}
+Figs.~\ref{fig:heat}--\ref{fig:eff} show the effect of image size. \emph{Small images
+lose.} At SD the kernel takes 40\,$\mu$s, comparable to the cost of starting and joining
+threads, and every parallel version is slower than V1 (0.38--0.84\x{}). From HD upward,
+$p=4$ pays off (1.45--1.53\x{}). At HD, however, $p=8$ is no better than V1
+(0.96--1.12\x{}). Throughput (Fig.~\ref{fig:thr}) rises with image size for the parallel
+versions, from ${\approx}3{,}000$ to ${\approx}24{,}000$\,Mpixel/s, while V1 is flat at
+${\approx}7{,}000$--$8{,}000$. The single-thread overhead of creating one worker is large
+only on tiny inputs: +56\% (Pthreads) and +61\% (\texttt{std::thread}) at SD, +7.5\% for
+OpenMP, and at most 3.4\% at 4K for all threaded versions. The GCC builds at $p=1$ are
+compiled with the pass disabled and show no systematic overhead.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\colw]{throughput.pdf}
+\caption{Throughput versus image size at $p=8$. Parallel versions overtake V1 between SD
+and HD. GCC~V2 overlaps V1.}
+\label{fig:thr}
+\end{figure}
+
+\emph{Efficiency falls with $p$} for every size (Fig.~\ref{fig:eff}). V2c and OpenMP keep
+86--95\% at $p=2$ on 4K/8K, 68--70\% at $p=4$, and 33--42\% at $p=8$. Going
+from 4 to 8 threads gains only 8--20\% at 8K and slightly slows 4K. Two causes contribute.
+The last four cores are efficiency cores, which static blocks load equally even though
+they are slower. More importantly, the kernel is memory-bound, as the next experiment
+shows.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\colw]{efficiency.pdf}
+\caption{Parallel efficiency $E(p)$ by resolution for automatic GCC~V2c, explicit
+OpenMP and MPI. V2c and OpenMP behave almost identically. MPI efficiency collapses
+beyond one process.}
+\label{fig:eff}
+\end{figure}
+
+\subsection{SIMD versus threads: the memory wall}
+To separate the two kinds of parallelism, we rebuilt the 4K/8K configurations with
+\texttt{-fno-tree-vectorize} (Fig.~\ref{fig:simd}). On one core, NEON SIMD alone gives
+5.3\x{} (25.7 to 4.8\,ms). \emph{Without} SIMD, threads scale much better: OpenMP
+reaches 3.79\x{} at $p=4$ (95\% efficiency) and 4.76\x{} at $p=8$, V2c 3.68\x{} and
+4.51\x{}. With SIMD, the same versions reach only 2.7--3.5\x{}. This is the signature
+of a bandwidth-bound kernel~\cite{roofline,datta}. Per pixel the filter performs about seven
+arithmetic operations but moves two bytes to or from memory: only 3--4 operations per byte. Once SIMD makes the arithmetic cheap, the cores wait
+for memory. The compulsory traffic at 8K is 66.4\,MB (read plus write). It is moved at
+13.8\,GB/s by V1 and at 49\,GB/s by the best parallel run, about half of the M3's nominal
+100\,GB/s. Write-allocate traffic makes the true figure higher. Combining SIMD and
+threads is still worthwhile: Pthreads at $p=8$ is 18.9\x{} faster than scalar sequential
+code.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\colw]{simd_threads.pdf}
+\caption{8K kernel time with and without auto-vectorization. Threads help scalar code by
+up to 4.8\x{}, but SIMD code by only up to 3.5\x{}, because the vectorized kernel saturates
+memory bandwidth.}
+\label{fig:simd}
+\end{figure}
+
+\subsection{Why MPI loses on one node}
+MPI is slower than V1 at every size and every $p$ (0.17--0.68\x{} at 8K). With one
+process it still copies the whole image twice through the library (\texttt{Scatterv} and
+\texttt{Gatherv}), which adds 46\% at 8K. With $p\ge2$, a fixed cost of 3.8--8\,ms
+appears even for SD. Rank CPU time exceeds wall time by up to 2.8\x{} (494 vs.\
+178\,ms at $p=8$), consistent with ranks busy-polling for messages. These costs fit the
+model: MPI is designed for distributed memory, and on a shared-memory node it adds
+copies, messaging and process overhead to a kernel that runs in a few milliseconds.
+It would only pay off when the image is too large for one node, or when much more
+computation is done per byte communicated.
+
+\subsection{Hypotheses revisited and validity}
+\textbf{H1} (if GCC proves independence, V2 approaches V3 on large images and loses on SD)
+is \emph{confirmed for V2c}: it ties OpenMP at 4K/8K and loses at SD. \textbf{H2}
+(memory bandwidth limits high thread counts) is \emph{confirmed}: scaling improves
+markedly once SIMD is removed. \textbf{H3} (GCC may reject the loop, parallelize an
+inner loop, or judge it unprofitable) is \emph{confirmed three times}: V2 is rejected,
+V2b is parallelized at the wrong level, and V2b's guard falls back to serial code at SD.
+
+\emph{Replication.}\ifteamappendix{} Appendix~A reproduces each team member's own results.\fi{} A teammate's earlier run on an Intel i9-10885H with Windows and the same
+GCC~16.2 recorded the same compiler decisions (Table~\ref{tab:gcc}) and the same ordering
+at $p=4$, 8K: V2c 2.32\x{}, OpenMP 2.54\x{}, V2 1.03\x{} and V2b 0.07\x{}.
+\emph{Threats.} One ARM laptop and one compiler; no thread pinning on macOS; mixed P/E
+cores; millisecond-scale kernels with a wide spread. Absolute numbers will differ on
+other machines. The qualitative findings were the same on both platforms.
+
+%% ======================================================================
+\section{Conclusion and Future Work}
+For a regular DOALL stencil, automatic parallelization in a production compiler
+\emph{can} match explicit OpenMP and threads, but only when the source lets the
+dependence test succeed. With the same arithmetic, GCC~16 produced three different
+programs depending on the source idiom: no parallelism (pointer arithmetic and a
+\texttt{memcpy} in the loop), a 24\x{} slowdown at 8K (\texttt{restrict} with linearized
+indices), and a 3.34\x{} speedup equal to hand-written code (two-dimensional
+subscripts). The compiler reports and the binaries' symbols predicted each outcome,
+so they should be checked before trusting the flag. All good versions hit the same
+ceiling, set by memory bandwidth and I/O rather than by how parallelism is expressed.
+For one node, OpenMP remains the most practical choice: one line, a single binary for
+any $p$, and low overhead. MPI is the wrong tool at this scale.
+
+\emph{Future work:} (i)~RGB images and larger stencils (e.g.\ unsharp masking), which have
+higher arithmetic intensity and may let threads scale further. (ii)~Fusing load,
+sharpen and store to cut memory traffic, and \texttt{schedule(dynamic)} for mixed P/E
+cores. (iii)~Polyhedral tools (GRAPHITE, Polly, PLuTo) on the unmodified V2 source.
+(iv)~Repeating the study on a Linux server with \texttt{perf} and thread pinning, and
+with MPI across several nodes.
+
+\ifteamappendix
+\input{appendix}
+\fi
+\ifbalancerefs\IEEEtriggeratref{13}\fi
+\begin{thebibliography}{99}
+\bibitem{gonzalez} R.~C. Gonzalez and R.~E. Woods, \emph{Digital Image Processing}, 4th~ed. New York, NY, USA: Pearson, 2018.
+\bibitem{openmp} OpenMP Architecture Review Board, ``OpenMP application programming interface, version 6.0,'' Nov. 2024. [Online]. Available: \url{https://www.openmp.org/specifications/}
+\bibitem{posix} \emph{IEEE Standard for Information Technology---Portable Operating System Interface (POSIX) Base Specifications, Issue 7}, IEEE Std 1003.1-2017, 2018.
+\bibitem{mpi} Message Passing Interface Forum, ``MPI: A message-passing interface standard, version 4.1,'' Nov. 2023. [Online]. Available: \url{https://www.mpi-forum.org/docs/}
+\bibitem{midkiff} S.~P. Midkiff, \emph{Automatic Parallelization: An Overview of Fundamental Compiler Techniques}, ser. Synthesis Lectures on Computer Architecture, no.~19. Morgan \& Claypool, 2012.
+\bibitem{kennedy} K.~Kennedy and J.~R. Allen, \emph{Optimizing Compilers for Modern Architectures: A Dependence-Based Approach}. San Francisco, CA, USA: Morgan Kaufmann, 2001.
+\bibitem{polaris} W.~Blume, R.~Doallo, R.~Eigenmann, J.~Grout, J.~Hoeflinger, T.~Lawrence, J.~Lee, D.~Padua, Y.~Paek, B.~Pottenger, L.~Rauchwerger, and P.~Tu, ``Parallel programming with Polaris,'' \emph{Computer}, vol.~29, no.~12, pp.~78--82, 1996.
+\bibitem{suif} M.~W. Hall, J.~M. Anderson, S.~P. Amarasinghe, B.~R. Murphy, S.-W. Liao, E.~Bugnion, and M.~S. Lam, ``Maximizing multiprocessor performance with the SUIF compiler,'' \emph{Computer}, vol.~29, no.~12, pp.~84--89, 1996.
+\bibitem{pluto} U.~Bondhugula, A.~Hartono, J.~Ramanujam, and P.~Sadayappan, ``A practical automatic polyhedral parallelizer and locality optimizer,'' in \emph{Proc. ACM SIGPLAN Conf. Programming Language Design and Implementation (PLDI)}, 2008, pp.~101--113.
+\bibitem{graphite} K.~Trifunovic, A.~Cohen, D.~Edelsohn, F.~Li, T.~Grosser, H.~Jagasia, R.~Ladelsky, S.~Pop, J.~Sj\"{o}din, and R.~Upadrasta, ``GRAPHITE two years after: First lessons learned from real-world polyhedral compilation,'' in \emph{Proc. GCC Research Opportunities Workshop (GROW)}, 2010.
+\bibitem{polly} T.~Grosser, A.~Gr\"{o}{\ss}linger, and C.~Lengauer, ``Polly---Performing polyhedral optimizations on a low-level intermediate representation,'' \emph{Parallel Processing Letters}, vol.~22, no.~4, 2012.
+\bibitem{gccman} Free Software Foundation, ``GCC manual: Options that control optimization.'' [Online]. Available: \url{https://gcc.gnu.org/onlinedocs/gcc/Optimize-Options.html}, accessed: Dec.~8, 2026.
+\bibitem{maleki} S.~Maleki, Y.~Gao, M.~J. Garzar\'{a}n, T.~Wong, and D.~A. Padua, ``An evaluation of vectorizing compilers,'' in \emph{Proc. Int. Conf. Parallel Architectures and Compilation Techniques (PACT)}, 2011, pp.~372--382.
+\bibitem{halide} J.~Ragan-Kelley, C.~Barnes, A.~Adams, S.~Paris, F.~Durand, and S.~Amarasinghe, ``Halide: A language and compiler for optimizing parallelism, locality, and recomputation in image processing pipelines,'' \emph{ACM SIGPLAN Notices}, vol.~48, no.~6, pp.~519--530, 2013.
+\bibitem{datta} K.~Datta, M.~Murphy, V.~Volkov, S.~Williams, J.~Carter, L.~Oliker, D.~Patterson, J.~Shalf, and K.~Yelick, ``Stencil computation optimization and auto-tuning on state-of-the-art multicore architectures,'' in \emph{Proc. ACM/IEEE Conf. Supercomputing (SC)}, 2008.
+\bibitem{roofline} S.~Williams, A.~Waterman, and D.~Patterson, ``Roofline: An insightful visual performance model for multicore architectures,'' \emph{Communications of the ACM}, vol.~52, no.~4, pp.~65--76, 2009.
+\bibitem{amdahl} G.~M. Amdahl, ``Validity of the single processor approach to achieving large scale computing capabilities,'' in \emph{Proc. AFIPS Spring Joint Computer Conf.}, 1967, pp.~483--485.
+\end{thebibliography}

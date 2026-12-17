@@ -1,4 +1,3 @@
-# Windows diagnostic for the 8K case. Run from the repository root after make gcc_auto tools.
 $ErrorActionPreference = 'Stop'
 $work = New-Item -ItemType Directory -Path (Join-Path (Resolve-Path bin) ([guid]::NewGuid().ToString()))
 $source = Join-Path $work.FullName 'in.pgm'

@@ -1,5 +1,3 @@
-// Shared helpers: PGM image I/O, timing, and the sharpening kernel.
-// All five implementations use exactly the same kernel so results are comparable.
 #pragma once
 #include <algorithm>
 #include <cstdint>
@@ -14,10 +12,9 @@
 
 struct Image {
     int w = 0, h = 0;
-    std::vector<uint8_t> px;   // grayscale, row-major, w*h
+    std::vector<uint8_t> px;
 };
 
-// ---- Binary PGM (P5) reader / writer -------------------------------------
 inline bool read_pgm(const std::string& path, Image& img) {
     std::ifstream f(path, std::ios::binary);
     if (!f) return false;
@@ -37,7 +34,6 @@ inline bool write_pgm(const std::string& path, const Image& img) {
     return (bool)f;
 }
 
-// ---- Timer ----------------------------------------------------------------
 struct Timer {
     std::chrono::high_resolution_clock::time_point t0 = std::chrono::high_resolution_clock::now();
     double ms() const {
@@ -46,14 +42,8 @@ struct Timer {
     }
 };
 
-// ---- Sharpening kernel ------------------------------------------------------
-//   0 -1  0
-//  -1  5 -1
-//   0 -1  0
-// Border pixels are copied unchanged.
 inline uint8_t clamp8(int v) { return v < 0 ? 0 : (v > 255 ? 255 : (uint8_t)v); }
 
-// Process one output row given pointers to the previous, current and next input rows.
 inline void sharpen_row(const uint8_t* prev, const uint8_t* cur, const uint8_t* next,
                         uint8_t* out, int w, bool border_row) {
     if (border_row) { std::memcpy(out, cur, w); return; }
@@ -65,7 +55,6 @@ inline void sharpen_row(const uint8_t* prev, const uint8_t* cur, const uint8_t* 
     }
 }
 
-// Process rows [r0, r1) of a full image.
 inline void sharpen_rows(const uint8_t* in, uint8_t* out, int w, int h, int r0, int r1) {
     for (int y = r0; y < r1; ++y) {
         bool border = (y == 0 || y == h - 1);
@@ -76,7 +65,6 @@ inline void sharpen_rows(const uint8_t* in, uint8_t* out, int w, int h, int r0, 
     }
 }
 
-// ---- Output line (CSV): method,width,height,threads,time_ms -----------------
 inline void report(const char* method, int w, int h, int threads, double ms) {
     std::printf("%s,%d,%d,%d,%.4f\n", method, w, h, threads, ms);
 }

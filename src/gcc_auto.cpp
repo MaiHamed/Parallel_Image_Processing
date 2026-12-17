@@ -5,8 +5,6 @@
 #endif
 
 #ifdef GCC_HINTED
-// V2b: separate buffers never overlap. The caller already copied the border.
-// Keep this function separate so the aliasing contract is visible to GCC.
 __attribute__((noinline))
 void sharpen_interior(const uint8_t* __restrict__ in, uint8_t* __restrict__ out,
                       int w, int h) {
@@ -19,15 +17,12 @@ void sharpen_interior(const uint8_t* __restrict__ in, uint8_t* __restrict__ out,
 #endif
 
 #ifdef GCC_ROWS
-// V2c: GCC's variable-length array extension exposes the two subscripts
-// separately to dependence analysis. Both buffers are contiguous grayscale data.
 __attribute__((noinline))
 void sharpen_by_rows(const uint8_t* __restrict__ in, uint8_t* __restrict__ out,
                      int w, int h) {
     using Row = uint8_t[w];
     const auto* src = reinterpret_cast<const Row*>(in);
     auto* dst = reinterpret_cast<Row*>(out);
-    // The caller copied all four edges before starting the timer.
     for (int y = 1; y < h - 1; ++y) {
         for (int x = 1; x < w - 1; ++x) {
             int v = 5 * src[y][x] - src[y][x - 1] - src[y][x + 1]
@@ -57,7 +52,6 @@ int main(int argc, char** argv) {
     sharpen_interior(in.px.data(), out.px.data(), in.w, in.h);
     const char* method = "gcc_hinted";
 #else
-    // V2: exactly the sequential kernel, without explicit parallel directives.
     sharpen_rows(in.px.data(), out.px.data(), in.w, in.h, 0, in.h);
     const char* method = "gcc_auto";
 #endif

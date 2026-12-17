@@ -1,13 +1,3 @@
-#!/usr/bin/env python3
-"""Tests for the POSIX Threads version (src/pthreads.cpp). Linux / WSL, standard library only.
-
-  make dirs sequential pthreads tools
-  python3 scripts/test_pthreads.py               # all tests except 4K and 8K
-  python3 scripts/test_pthreads.py --full        # also 4K and 8K
-
-Expected pixels come from reference(), a plain 3x3 convolution written here, so the shared
-C++ kernel is not only compared with itself. Exits with 1 if any test fails.
-"""
 import argparse
 import os
 import random
@@ -24,8 +14,6 @@ THREADS = [1, 2, 3, 4, 7, 8, 16]
 KERNEL = [[0, -1, 0], [-1, 5, -1], [0, -1, 0]]
 SEED = 444
 
-# LD_PRELOAD library that makes thread calls fail on purpose, without changing the program.
-# FAIL_CREATE=n / FAIL_JOIN=n fail the n-th call. Every call is logged to stderr.
 SHIM = r"""
 #include <dlfcn.h>
 #include <errno.h>
@@ -58,7 +46,6 @@ counts = {}
 
 
 def record(group, name, problem):
-    """problem: None = pass, text = failure."""
     counter = counts.setdefault(group, Counter())
     counter["FAIL" if problem else "PASS"] += 1
     if problem:
@@ -104,7 +91,6 @@ def sanitizer_report(result):
 
 
 def check_success(exe, src, dst, expected, w, h, threads):
-    """Runs one valid configuration and returns a problem description or None."""
     if os.path.exists(dst):
         os.remove(dst)
     r = execute(exe, src, dst, threads)
@@ -125,7 +111,6 @@ def check_success(exe, src, dst, expected, w, h, threads):
 
 
 def check_failure(exe, args, output=None, keep=None, forbid=None, **options):
-    """Runs a configuration that must fail cleanly and leave no new or damaged files."""
     if output and os.path.exists(output):
         os.remove(output)
     if keep:
@@ -169,7 +154,7 @@ def test_math(exe, seq, tmp):
     for name, (w, h, px, center) in cases.items():
         expected = reference(w, h, px)
         if center is not None:
-            assert expected[(h // 2) * w + w // 2] == center, name   # hand-computed value
+            assert expected[(h // 2) * w + w // 2] == center, name
         write(src, pgm(w, h, px))
         execute(seq, src, dst)
         record("math: sequential baseline", name,
@@ -249,7 +234,6 @@ def test_input(exe, tmp):
 
 
 def test_oversized_header(exe, tmp):
-    """900 MB claimed by a tiny file: must be rejected before allocating (limit: 512 MB)."""
     bad, dst = tmp + "/bad.pgm", tmp + "/new.pgm"
     write(bad, b"P5\n30000 30000\n255\nxx")
     limit = lambda: resource.setrlimit(resource.RLIMIT_AS, (512 << 20, 512 << 20))
@@ -267,8 +251,8 @@ def test_output(exe, tmp):
     expected = pgm(w, h, reference(w, h, px))
     group = "output handling"
 
-    def small_files():   # writes beyond 4 KB fail, like a full disk
-        signal.signal(signal.SIGXFSZ, signal.SIG_IGN)   # get a write error, not a signal
+    def small_files():
+        signal.signal(signal.SIGXFSZ, signal.SIG_IGN)
         resource.setrlimit(resource.RLIMIT_FSIZE, (4096, 4096))
 
     record(group, "missing directory", check_failure(exe, [src, folder + "/no/o.pgm", 2], dst))
@@ -340,7 +324,6 @@ def test_injected_failures(exe, tmp):
 
     for n in (1, 3, 4):
         r, log = calls([src, dst, 4], FAIL_JOIN=str(n))
-        # No "normal-exit": the process must end without destroying buffers still in use.
         expected = ["create"] * 4 + ["join"] * (n - 1) + ["join-fail"]
         ok = (r.returncode == 1 and not r.stdout and not os.listdir(folder) and log == expected
               and "pthread_join failed" in r.stderr)

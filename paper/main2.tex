@@ -1,0 +1,9 @@
+% Builds main(2).pdf: single-column version with the appendix -- content lives in body.tex (shared by all versions).
+\documentclass[10pt,conference,onecolumn]{IEEEtran}
+\input{preamble}
+\teamappendixtrue
+\balancerefsfalse
+\renewcommand{\colwfrac}{0.62}
+\begin{document}
+\input{body}
+\end{document}

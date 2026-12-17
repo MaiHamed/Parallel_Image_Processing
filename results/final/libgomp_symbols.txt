@@ -1,0 +1,9 @@
+gcc_auto_4     GOMP calls: 0
+libgomp.1.dylib
+gcc_hinted_4   GOMP calls: 1
+libgomp.1.dylib
+gcc_rows_4     GOMP calls: 1
+libgomp.1.dylib
+sequential     GOMP calls: 0
+openmp         GOMP calls: 1
+libgomp.1.dylib

@@ -1,12 +1,3 @@
-#!/usr/bin/env python3
-"""Statistics, tables and figures for the Pthreads benchmark. Needs pandas and matplotlib.
-
-  python scripts/analyze_pthreads.py <results folder>
-
-Reads raw/*.csv (written by benchmark_pthreads.py) and never changes them. Writes analysis/,
-tables/, figures/ and logs/benchmark_validation.log. Speedup uses medians: S = Ts / Tp.
-Quartiles use linear interpolation (pandas default, "inclusive" method).
-"""
 import csv
 import os
 import statistics
@@ -24,7 +15,6 @@ THREADS = [1, 2, 4, 8, 16]
 PHYSICAL_CORES = 8
 KEYS = ["session", "method", "resolution", "requested_threads"]
 
-# Resolutions are ordered, so they share one hue from light (SD) to dark (8K).
 COLOR = dict(zip(SIZES, ["#84b9f3", "#519ced", "#257de0", "#1b64be", "#0e3d7e"]))
 MARKER = dict(zip(SIZES, ["o", "s", "^", "D", "v"]))
 BLUE, ORANGE, INK, MUTED = "#257de0", "#f47230", "#191919", "#666666"
@@ -67,8 +57,6 @@ def pick(table, session, method):
 def grid(metrics, session, method, column):
     return pick(metrics, session, method).pivot(index="resolution", columns="requested_threads", values=column)
 
-
-# ---- Tables -----------------------------------------------------------------------------------
 
 def markdown(header, rows):
     lines = ["| " + " | ".join(header) + " |", "|---" + "|---:" * (len(header) - 1) + "|"]
@@ -144,8 +132,6 @@ def write_tables(path, summary, metrics):
         f.write("\n".join(parts))
 
 
-# ---- Figures ----------------------------------------------------------------------------------
-
 def style():
     plt.rcParams.update({
         "font.size": 8, "axes.labelsize": 8, "xtick.labelsize": 7.5, "ytick.labelsize": 7.5, "legend.fontsize": 7,
@@ -173,7 +159,6 @@ def plain_log(ax, ticks, labels=None):
 
 
 def line(ax, series, color, marker, label):
-    """Solid up to the physical cores, dashed with an open marker for the SMT point."""
     physical, smt = series.loc[:PHYSICAL_CORES], series.loc[PHYSICAL_CORES:]
     ax.plot(smt.index, smt.values, color=color, ls=(0, (2, 1.5)), gid="extra")
     ax.plot(smt.index[1:], smt.values[1:], color=color, marker=marker, mfc="white", ls="none", gid="extra")
@@ -189,7 +174,7 @@ def save(fig, folder, name):
 
 def draw_figures(folder, raw, metrics):
     style()
-    plotted = {}   # values given to the plots, compared with the CSV files in validate()
+    plotted = {}
 
     def by_resolution(name, column, ylabel, prepare, session="main"):
         fig, ax = plt.subplots(figsize=(3.5, 2.7))
@@ -230,7 +215,6 @@ def draw_figures(folder, raw, metrics):
     by_resolution("efficiency", "efficiency_percent", "Parallel efficiency (%)", efficiency_axis)
     by_resolution("throughput", "throughput_mpixel_s", "Throughput (Mpixel/s)", lambda ax: ax.set_ylim(0, None))
 
-    # Every measured run, so that the spread is visible and not only summarized.
     fig, axes = plt.subplots(1, 5, figsize=(7.2, 2.5))
     data = raw[(raw.session == "main") & (raw.phase == "measured") & (raw.method != "openmp")]
     for ax, r in zip(axes, SIZES):
@@ -263,7 +247,6 @@ def draw_figures(folder, raw, metrics):
     save(fig, folder, "overhead")
 
     def facets(name, series):
-        """Small multiples of speedup: one panel per image, two lines each."""
         fig, axes = plt.subplots(1, 5, figsize=(7.2, 2.2), sharey=True)
         for ax, r in zip(axes, SIZES):
             for (session, method, label), color, marker in zip(series, (BLUE, ORANGE), "os"):
@@ -289,10 +272,7 @@ def draw_figures(folder, raw, metrics):
     return plotted
 
 
-# ---- Validation -------------------------------------------------------------------------------
-
 def validate(folder, plotted):
-    """Recomputes everything from the raw files with the standard library only."""
     log, failures = [], 0
 
     def check(name, ok):

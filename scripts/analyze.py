@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 import numpy as np
 import pandas as pd
 import matplotlib
@@ -27,7 +26,6 @@ par["speedup"] = par.image.map(seq) / par.time_ms
 par["efficiency_pct"] = par["speedup"] / par["threads"] * 100
 par["throughput_mpix_s"] = (par.width * par.height / 1e6) / (par.time_ms / 1000)
 
-# Overhead of each parallel binary on 1 thread: T1/Ts - 1
 t1 = par[par.threads == 1].set_index(["method", "image"])["time_ms"]
 overhead = t1.reset_index().rename(columns={"time_ms": "T1_ms"})
 overhead["Ts_ms"] = overhead.image.map(seq)
@@ -76,7 +74,6 @@ for metric, label in metrics:
     fig.savefig(f"results/{metric}.png", dpi=150)
     plt.close(fig)
 
-# OpenMP-only view across resolutions (for the OpenMP results section)
 omp = par[par.method == "openmp"]
 if not omp.empty:
     fig, axes = plt.subplots(1, 2, figsize=(9, 3.6))

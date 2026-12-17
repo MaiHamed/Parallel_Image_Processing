@@ -1,0 +1,21 @@
+== sd
+phase,median_ms,share_pct
+read_pgm,0.024,15.0
+copy_output,0.005,3.1
+sharpen,0.051,31.9
+write_pgm,0.080,50.0
+total,0.160,100.0
+== fhd
+phase,median_ms,share_pct
+read_pgm,0.364,23.3
+copy_output,0.095,6.1
+sharpen,0.286,18.3
+write_pgm,0.815,52.2
+total,1.560,100.0
+== 8k
+phase,median_ms,share_pct
+read_pgm,5.892,30.8
+copy_output,1.947,10.2
+sharpen,4.498,23.5
+write_pgm,6.781,35.5
+total,19.118,100.0

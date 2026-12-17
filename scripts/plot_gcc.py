@@ -1,4 +1,3 @@
-"""Draw a dependency-free speedup chart from the GCC summary."""
 import argparse
 import csv
 import math

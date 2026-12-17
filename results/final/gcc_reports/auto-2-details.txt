@@ -1,0 +1,946 @@
+
+;; Function sharpen_rows (_Z12sharpen_rowsPKhPhiiii, funcdef_no=3064, decl_uid=70380, cgraph_uid=1514, symbol_order=1513)
+
+Trying loop 1 as candidate
+loop 1 is not innermost
+Estimating # of iterations of loop 1
+Analyzing # of iterations of loop 1
+  exit condition [r0_11(D) + 1, + , 1](no_overflow) < r1_13(D)
+  bounds on difference of bases: 0 ... 4294967294
+  result:
+    # of iterations ((unsigned int) r1_13(D) - (unsigned int) r0_11(D)) - 1, bounded by 4294967294
+Statement (exit)if (r1_13(D) > y_23)
+ is executed at most ((unsigned int) r1_13(D) - (unsigned int) r0_11(D)) - 1 (bounded by 4294967294) + 1 times in loop 1.
+Induction variable (int) r0_11(D) + 1 + 1 * iteration does not wrap in statement y_23 = y_79 + 1;
+ in loop 1.
+Statement y_23 = y_79 + 1;
+ is executed at most 4294967294 (bounded by 4294967294) + 1 times in loop 1.
+Analyzing # of iterations of loop 1
+  exit condition [r0_11(D) + 1, + , 1](no_overflow) < r1_13(D)
+  bounds on difference of bases: 0 ... 4294967294
+  result:
+    # of iterations ((unsigned int) r1_13(D) - (unsigned int) r0_11(D)) - 1, bounded by 4294967294
+include/common.hpp:69:13: note:  === vect_analyze_loop_form ===
+include/common.hpp:69:13: note:  using as main loop exit: 12 -> 24 [AUX: 0x0]
+include/common.hpp:69:13: missed:  not vectorized: unsupported control flow in loop.
+Considering loop 1
+loop NOT innermost
+include/common.hpp:59:34: missed: statement clobbers memory: memcpy (_141, _142, _132);
+  FAILED: cannot analyze data dependencies
+Trying loop 2 as candidate
+loop 2 is innermost
+Analyzing # of iterations of loop 2
+  exit condition [2, + , 1](no_overflow) < w_15(D) + -1
+  bounds on difference of bases: 0 ... 2147483644
+  result:
+    # of iterations (unsigned int) w_15(D) + 4294967293, bounded by 2147483644
+include/common.hpp:69:13: note:  === vect_analyze_loop_form ===
+include/common.hpp:69:13: note:  using as main loop exit: 11 -> 23 [AUX: 0x0]
+include/common.hpp:69:13: missed:  not vectorized: unsupported control flow in loop.
+Considering loop 2
+loop is innermost
+Creating dr for *_33
+analyze_innermost: success.
+	base_address: in_16(D) + (sizetype) _140
+	offset from base address: 0
+	constant offset from base address: 1
+	step: 1
+	base alignment: 1
+	base misalignment: 0
+	offset alignment: 128
+	step alignment: 1
+	base_object: *in_16(D) + (sizetype) _140
+	Access function 0: {1B, +, 1}_2
+Creating dr for *_38
+analyze_innermost: success.
+	base_address: in_16(D) + (sizetype) _140
+	offset from base address: 0
+	constant offset from base address: 0
+	step: 1
+	base alignment: 1
+	base misalignment: 0
+	offset alignment: 128
+	step alignment: 1
+	base_object: *in_16(D) + (sizetype) _140
+	Access function 0: {0B, +, 1}_2
+Creating dr for *_43
+analyze_innermost: success.
+	base_address: in_16(D) + (sizetype) _140
+	offset from base address: 0
+	constant offset from base address: 2
+	step: 1
+	base alignment: 1
+	base misalignment: 0
+	offset alignment: 128
+	step alignment: 1
+	base_object: *in_16(D) + (sizetype) _140
+	Access function 0: {2B, +, 1}_2
+Creating dr for *_47
+analyze_innermost: success.
+	base_address: in_16(D) + ((sizetype) _140 - (sizetype) w_15(D))
+	offset from base address: 0
+	constant offset from base address: 1
+	step: 1
+	base alignment: 1
+	base misalignment: 0
+	offset alignment: 128
+	step alignment: 1
+	base_object: *in_16(D) + ((sizetype) _140 - (sizetype) w_15(D))
+	Access function 0: {1B, +, 1}_2
+Creating dr for *_51
+analyze_innermost: success.
+	base_address: in_16(D) + ((sizetype) w_15(D) + (sizetype) _140)
+	offset from base address: 0
+	constant offset from base address: 1
+	step: 1
+	base alignment: 1
+	base misalignment: 0
+	offset alignment: 128
+	step alignment: 1
+	base_object: *in_16(D) + ((sizetype) w_15(D) + (sizetype) _140)
+	Access function 0: {1B, +, 1}_2
+Creating dr for *_55
+analyze_innermost: success.
+	base_address: out_21(D) + (sizetype) _140
+	offset from base address: 0
+	constant offset from base address: 1
+	step: 1
+	base alignment: 1
+	base misalignment: 0
+	offset alignment: 128
+	step alignment: 1
+	base_object: *out_21(D) + (sizetype) _140
+	Access function 0: {1B, +, 1}_2
+(compute_affine_dependence
+  ref_a: *_33, stmt_a: _34 = *_33;
+  ref_b: *_38, stmt_b: _39 = *_38;
+(analyze_overlapping_iterations 
+  (chrec_a = {1B, +, 1}_2)
+  (chrec_b = {0B, +, 1}_2)
+(analyze_siv_subscript 
+(analyze_subscript_affine_affine 
+  (overlaps_a = [0 + 1 * x_1])
+  (overlaps_b = [1 + 1 * x_1]))
+)
+  (overlap_iterations_a = [0 + 1 * x_1])
+  (overlap_iterations_b = [1 + 1 * x_1]))
+(analyze_overlapping_iterations 
+  (chrec_a = {0B, +, 1}_2)
+  (chrec_b = {1B, +, 1}_2)
+(analyze_siv_subscript 
+(analyze_subscript_affine_affine 
+  (overlaps_a = [1 + 1 * x_1])
+  (overlaps_b = [0 + 1 * x_1]))
+)
+  (overlap_iterations_a = [1 + 1 * x_1])
+  (overlap_iterations_b = [0 + 1 * x_1]))
+(build_classic_dist_vector
+  dist_vector = (1 
+  )
+)
+)
+(compute_affine_dependence
+  ref_a: *_33, stmt_a: _34 = *_33;
+  ref_b: *_43, stmt_b: _44 = *_43;
+(analyze_overlapping_iterations 
+  (chrec_a = {1B, +, 1}_2)
+  (chrec_b = {2B, +, 1}_2)
+(analyze_siv_subscript 
+(analyze_subscript_affine_affine 
+  (overlaps_a = [1 + 1 * x_1])
+  (overlaps_b = [0 + 1 * x_1]))
+)
+  (overlap_iterations_a = [1 + 1 * x_1])
+  (overlap_iterations_b = [0 + 1 * x_1]))
+(build_classic_dist_vector
+  dist_vector = (1 
+  )
+)
+)
+(compute_affine_dependence
+  ref_a: *_33, stmt_a: _34 = *_33;
+  ref_b: *_47, stmt_b: _48 = *_47;
+) -> dependence analysis failed
+(compute_affine_dependence
+  ref_a: *_33, stmt_a: _34 = *_33;
+  ref_b: *_51, stmt_b: _52 = *_51;
+) -> dependence analysis failed
+(compute_affine_dependence
+  ref_a: *_33, stmt_a: _34 = *_33;
+  ref_b: *_55, stmt_b: *_55 = _57;
+) -> dependence analysis failed
+(compute_affine_dependence
+  ref_a: *_38, stmt_a: _39 = *_38;
+  ref_b: *_43, stmt_b: _44 = *_43;
+(analyze_overlapping_iterations 
+  (chrec_a = {0B, +, 1}_2)
+  (chrec_b = {2B, +, 1}_2)
+(analyze_siv_subscript 
+(analyze_subscript_affine_affine 
+  (overlaps_a = [2 + 1 * x_1])
+  (overlaps_b = [0 + 1 * x_1]))
+)
+  (overlap_iterations_a = [2 + 1 * x_1])
+  (overlap_iterations_b = [0 + 1 * x_1]))
+(build_classic_dist_vector
+  dist_vector = (2 
+  )
+)
+)
+(compute_affine_dependence
+  ref_a: *_38, stmt_a: _39 = *_38;
+  ref_b: *_47, stmt_b: _48 = *_47;
+) -> dependence analysis failed
+(compute_affine_dependence
+  ref_a: *_38, stmt_a: _39 = *_38;
+  ref_b: *_51, stmt_b: _52 = *_51;
+) -> dependence analysis failed
+(compute_affine_dependence
+  ref_a: *_38, stmt_a: _39 = *_38;
+  ref_b: *_55, stmt_b: *_55 = _57;
+) -> dependence analysis failed
+(compute_affine_dependence
+  ref_a: *_43, stmt_a: _44 = *_43;
+  ref_b: *_47, stmt_b: _48 = *_47;
+) -> dependence analysis failed
+(compute_affine_dependence
+  ref_a: *_43, stmt_a: _44 = *_43;
+  ref_b: *_51, stmt_b: _52 = *_51;
+) -> dependence analysis failed
+(compute_affine_dependence
+  ref_a: *_43, stmt_a: _44 = *_43;
+  ref_b: *_55, stmt_b: *_55 = _57;
+) -> dependence analysis failed
+(compute_affine_dependence
+  ref_a: *_47, stmt_a: _48 = *_47;
+  ref_b: *_51, stmt_b: _52 = *_51;
+) -> dependence analysis failed
+(compute_affine_dependence
+  ref_a: *_47, stmt_a: _48 = *_47;
+  ref_b: *_55, stmt_b: *_55 = _57;
+) -> dependence analysis failed
+(compute_affine_dependence
+  ref_a: *_51, stmt_a: _52 = *_51;
+  ref_b: *_55, stmt_b: *_55 = _57;
+) -> dependence analysis failed
+(compute_affine_dependence
+  ref_a: *_33, stmt_a: _34 = *_33;
+  ref_b: *_33, stmt_b: _34 = *_33;
+(analyze_overlapping_iterations 
+  (chrec_a = {1B, +, 1}_2)
+  (chrec_b = {1B, +, 1}_2)
+  (overlap_iterations_a = [0])
+  (overlap_iterations_b = [0]))
+(build_classic_dist_vector
+  dist_vector = (0 
+  )
+)
+)
+(compute_affine_dependence
+  ref_a: *_38, stmt_a: _39 = *_38;
+  ref_b: *_38, stmt_b: _39 = *_38;
+(analyze_overlapping_iterations 
+  (chrec_a = {0B, +, 1}_2)
+  (chrec_b = {0B, +, 1}_2)
+  (overlap_iterations_a = [0])
+  (overlap_iterations_b = [0]))
+(build_classic_dist_vector
+  dist_vector = (0 
+  )
+)
+)
+(compute_affine_dependence
+  ref_a: *_43, stmt_a: _44 = *_43;
+  ref_b: *_43, stmt_b: _44 = *_43;
+(analyze_overlapping_iterations 
+  (chrec_a = {2B, +, 1}_2)
+  (chrec_b = {2B, +, 1}_2)
+  (overlap_iterations_a = [0])
+  (overlap_iterations_b = [0]))
+(build_classic_dist_vector
+  dist_vector = (0 
+  )
+)
+)
+(compute_affine_dependence
+  ref_a: *_47, stmt_a: _48 = *_47;
+  ref_b: *_47, stmt_b: _48 = *_47;
+(analyze_overlapping_iterations 
+  (chrec_a = {1B, +, 1}_2)
+  (chrec_b = {1B, +, 1}_2)
+  (overlap_iterations_a = [0])
+  (overlap_iterations_b = [0]))
+(build_classic_dist_vector
+  dist_vector = (0 
+  )
+)
+)
+(compute_affine_dependence
+  ref_a: *_51, stmt_a: _52 = *_51;
+  ref_b: *_51, stmt_b: _52 = *_51;
+(analyze_overlapping_iterations 
+  (chrec_a = {1B, +, 1}_2)
+  (chrec_b = {1B, +, 1}_2)
+  (overlap_iterations_a = [0])
+  (overlap_iterations_b = [0]))
+(build_classic_dist_vector
+  dist_vector = (0 
+  )
+)
+)
+(compute_affine_dependence
+  ref_a: *_55, stmt_a: *_55 = _57;
+  ref_b: *_55, stmt_b: *_55 = _57;
+(analyze_overlapping_iterations 
+  (chrec_a = {1B, +, 1}_2)
+  (chrec_b = {1B, +, 1}_2)
+  (overlap_iterations_a = [0])
+  (overlap_iterations_b = [0]))
+(build_classic_dist_vector
+  dist_vector = (0 
+  )
+)
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _34 = *_33;
+#  ref: *_33;
+#  base_object: *in_16(D) + (sizetype) _140;
+#  Access function 0: {1B, +, 1}_2
+#)
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _39 = *_38;
+#  ref: *_38;
+#  base_object: *in_16(D) + (sizetype) _140;
+#  Access function 0: {0B, +, 1}_2
+#)
+  access_fn_A: {1B, +, 1}_2
+  access_fn_B: {0B, +, 1}_2
+
+ (subscript 
+  iterations_that_access_an_element_twice_in_A: [1 + 1 * x_1]
+  last_conflict: 2147483644
+  iterations_that_access_an_element_twice_in_B: [0 + 1 * x_1]
+  last_conflict: 2147483644
+  (Subscript distance: 1 ))
+  loop nest: (2 )
+  distance_vector: 1 
+  direction_vector:     +
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _34 = *_33;
+#  ref: *_33;
+#  base_object: *in_16(D) + (sizetype) _140;
+#  Access function 0: {1B, +, 1}_2
+#)
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _44 = *_43;
+#  ref: *_43;
+#  base_object: *in_16(D) + (sizetype) _140;
+#  Access function 0: {2B, +, 1}_2
+#)
+  access_fn_A: {1B, +, 1}_2
+  access_fn_B: {2B, +, 1}_2
+
+ (subscript 
+  iterations_that_access_an_element_twice_in_A: [1 + 1 * x_1]
+  last_conflict: 2147483644
+  iterations_that_access_an_element_twice_in_B: [0 + 1 * x_1]
+  last_conflict: 2147483644
+  (Subscript distance: 1 ))
+  loop nest: (2 )
+  distance_vector: 1 
+  direction_vector:     +
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _34 = *_33;
+#  ref: *_33;
+#  base_object: *in_16(D) + (sizetype) _140;
+#  Access function 0: {1B, +, 1}_2
+#)
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _48 = *_47;
+#  ref: *_47;
+#  base_object: *in_16(D) + ((sizetype) _140 - (sizetype) w_15(D));
+#  Access function 0: {1B, +, 1}_2
+#)
+    (don't know)
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _34 = *_33;
+#  ref: *_33;
+#  base_object: *in_16(D) + (sizetype) _140;
+#  Access function 0: {1B, +, 1}_2
+#)
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _52 = *_51;
+#  ref: *_51;
+#  base_object: *in_16(D) + ((sizetype) w_15(D) + (sizetype) _140);
+#  Access function 0: {1B, +, 1}_2
+#)
+    (don't know)
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _34 = *_33;
+#  ref: *_33;
+#  base_object: *in_16(D) + (sizetype) _140;
+#  Access function 0: {1B, +, 1}_2
+#)
+#(Data Ref: 
+#  bb: 11 
+#  stmt: *_55 = _57;
+#  ref: *_55;
+#  base_object: *out_21(D) + (sizetype) _140;
+#  Access function 0: {1B, +, 1}_2
+#)
+    (don't know)
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _39 = *_38;
+#  ref: *_38;
+#  base_object: *in_16(D) + (sizetype) _140;
+#  Access function 0: {0B, +, 1}_2
+#)
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _44 = *_43;
+#  ref: *_43;
+#  base_object: *in_16(D) + (sizetype) _140;
+#  Access function 0: {2B, +, 1}_2
+#)
+  access_fn_A: {0B, +, 1}_2
+  access_fn_B: {2B, +, 1}_2
+
+ (subscript 
+  iterations_that_access_an_element_twice_in_A: [2 + 1 * x_1]
+  last_conflict: 2147483643
+  iterations_that_access_an_element_twice_in_B: [0 + 1 * x_1]
+  last_conflict: 2147483643
+  (Subscript distance: 2 ))
+  loop nest: (2 )
+  distance_vector: 2 
+  direction_vector:     +
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _39 = *_38;
+#  ref: *_38;
+#  base_object: *in_16(D) + (sizetype) _140;
+#  Access function 0: {0B, +, 1}_2
+#)
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _48 = *_47;
+#  ref: *_47;
+#  base_object: *in_16(D) + ((sizetype) _140 - (sizetype) w_15(D));
+#  Access function 0: {1B, +, 1}_2
+#)
+    (don't know)
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _39 = *_38;
+#  ref: *_38;
+#  base_object: *in_16(D) + (sizetype) _140;
+#  Access function 0: {0B, +, 1}_2
+#)
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _52 = *_51;
+#  ref: *_51;
+#  base_object: *in_16(D) + ((sizetype) w_15(D) + (sizetype) _140);
+#  Access function 0: {1B, +, 1}_2
+#)
+    (don't know)
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _39 = *_38;
+#  ref: *_38;
+#  base_object: *in_16(D) + (sizetype) _140;
+#  Access function 0: {0B, +, 1}_2
+#)
+#(Data Ref: 
+#  bb: 11 
+#  stmt: *_55 = _57;
+#  ref: *_55;
+#  base_object: *out_21(D) + (sizetype) _140;
+#  Access function 0: {1B, +, 1}_2
+#)
+    (don't know)
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _44 = *_43;
+#  ref: *_43;
+#  base_object: *in_16(D) + (sizetype) _140;
+#  Access function 0: {2B, +, 1}_2
+#)
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _48 = *_47;
+#  ref: *_47;
+#  base_object: *in_16(D) + ((sizetype) _140 - (sizetype) w_15(D));
+#  Access function 0: {1B, +, 1}_2
+#)
+    (don't know)
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _44 = *_43;
+#  ref: *_43;
+#  base_object: *in_16(D) + (sizetype) _140;
+#  Access function 0: {2B, +, 1}_2
+#)
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _52 = *_51;
+#  ref: *_51;
+#  base_object: *in_16(D) + ((sizetype) w_15(D) + (sizetype) _140);
+#  Access function 0: {1B, +, 1}_2
+#)
+    (don't know)
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _44 = *_43;
+#  ref: *_43;
+#  base_object: *in_16(D) + (sizetype) _140;
+#  Access function 0: {2B, +, 1}_2
+#)
+#(Data Ref: 
+#  bb: 11 
+#  stmt: *_55 = _57;
+#  ref: *_55;
+#  base_object: *out_21(D) + (sizetype) _140;
+#  Access function 0: {1B, +, 1}_2
+#)
+    (don't know)
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _48 = *_47;
+#  ref: *_47;
+#  base_object: *in_16(D) + ((sizetype) _140 - (sizetype) w_15(D));
+#  Access function 0: {1B, +, 1}_2
+#)
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _52 = *_51;
+#  ref: *_51;
+#  base_object: *in_16(D) + ((sizetype) w_15(D) + (sizetype) _140);
+#  Access function 0: {1B, +, 1}_2
+#)
+    (don't know)
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _48 = *_47;
+#  ref: *_47;
+#  base_object: *in_16(D) + ((sizetype) _140 - (sizetype) w_15(D));
+#  Access function 0: {1B, +, 1}_2
+#)
+#(Data Ref: 
+#  bb: 11 
+#  stmt: *_55 = _57;
+#  ref: *_55;
+#  base_object: *out_21(D) + (sizetype) _140;
+#  Access function 0: {1B, +, 1}_2
+#)
+    (don't know)
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _52 = *_51;
+#  ref: *_51;
+#  base_object: *in_16(D) + ((sizetype) w_15(D) + (sizetype) _140);
+#  Access function 0: {1B, +, 1}_2
+#)
+#(Data Ref: 
+#  bb: 11 
+#  stmt: *_55 = _57;
+#  ref: *_55;
+#  base_object: *out_21(D) + (sizetype) _140;
+#  Access function 0: {1B, +, 1}_2
+#)
+    (don't know)
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _34 = *_33;
+#  ref: *_33;
+#  base_object: *in_16(D) + (sizetype) _140;
+#  Access function 0: {1B, +, 1}_2
+#)
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _34 = *_33;
+#  ref: *_33;
+#  base_object: *in_16(D) + (sizetype) _140;
+#  Access function 0: {1B, +, 1}_2
+#)
+  access_fn_A: {1B, +, 1}_2
+  access_fn_B: {1B, +, 1}_2
+
+ (subscript 
+  iterations_that_access_an_element_twice_in_A: [0]
+  last_conflict: scev_not_known
+  iterations_that_access_an_element_twice_in_B: [0]
+  last_conflict: scev_not_known
+  (Subscript distance: 0 ))
+  loop nest: (2 )
+  distance_vector: 0 
+  direction_vector:     =
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _39 = *_38;
+#  ref: *_38;
+#  base_object: *in_16(D) + (sizetype) _140;
+#  Access function 0: {0B, +, 1}_2
+#)
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _39 = *_38;
+#  ref: *_38;
+#  base_object: *in_16(D) + (sizetype) _140;
+#  Access function 0: {0B, +, 1}_2
+#)
+  access_fn_A: {0B, +, 1}_2
+  access_fn_B: {0B, +, 1}_2
+
+ (subscript 
+  iterations_that_access_an_element_twice_in_A: [0]
+  last_conflict: scev_not_known
+  iterations_that_access_an_element_twice_in_B: [0]
+  last_conflict: scev_not_known
+  (Subscript distance: 0 ))
+  loop nest: (2 )
+  distance_vector: 0 
+  direction_vector:     =
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _44 = *_43;
+#  ref: *_43;
+#  base_object: *in_16(D) + (sizetype) _140;
+#  Access function 0: {2B, +, 1}_2
+#)
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _44 = *_43;
+#  ref: *_43;
+#  base_object: *in_16(D) + (sizetype) _140;
+#  Access function 0: {2B, +, 1}_2
+#)
+  access_fn_A: {2B, +, 1}_2
+  access_fn_B: {2B, +, 1}_2
+
+ (subscript 
+  iterations_that_access_an_element_twice_in_A: [0]
+  last_conflict: scev_not_known
+  iterations_that_access_an_element_twice_in_B: [0]
+  last_conflict: scev_not_known
+  (Subscript distance: 0 ))
+  loop nest: (2 )
+  distance_vector: 0 
+  direction_vector:     =
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _48 = *_47;
+#  ref: *_47;
+#  base_object: *in_16(D) + ((sizetype) _140 - (sizetype) w_15(D));
+#  Access function 0: {1B, +, 1}_2
+#)
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _48 = *_47;
+#  ref: *_47;
+#  base_object: *in_16(D) + ((sizetype) _140 - (sizetype) w_15(D));
+#  Access function 0: {1B, +, 1}_2
+#)
+  access_fn_A: {1B, +, 1}_2
+  access_fn_B: {1B, +, 1}_2
+
+ (subscript 
+  iterations_that_access_an_element_twice_in_A: [0]
+  last_conflict: scev_not_known
+  iterations_that_access_an_element_twice_in_B: [0]
+  last_conflict: scev_not_known
+  (Subscript distance: 0 ))
+  loop nest: (2 )
+  distance_vector: 0 
+  direction_vector:     =
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _52 = *_51;
+#  ref: *_51;
+#  base_object: *in_16(D) + ((sizetype) w_15(D) + (sizetype) _140);
+#  Access function 0: {1B, +, 1}_2
+#)
+#(Data Ref: 
+#  bb: 8 
+#  stmt: _52 = *_51;
+#  ref: *_51;
+#  base_object: *in_16(D) + ((sizetype) w_15(D) + (sizetype) _140);
+#  Access function 0: {1B, +, 1}_2
+#)
+  access_fn_A: {1B, +, 1}_2
+  access_fn_B: {1B, +, 1}_2
+
+ (subscript 
+  iterations_that_access_an_element_twice_in_A: [0]
+  last_conflict: scev_not_known
+  iterations_that_access_an_element_twice_in_B: [0]
+  last_conflict: scev_not_known
+  (Subscript distance: 0 ))
+  loop nest: (2 )
+  distance_vector: 0 
+  direction_vector:     =
+)
+(Data Dep: 
+#(Data Ref: 
+#  bb: 11 
+#  stmt: *_55 = _57;
+#  ref: *_55;
+#  base_object: *out_21(D) + (sizetype) _140;
+#  Access function 0: {1B, +, 1}_2
+#)
+#(Data Ref: 
+#  bb: 11 
+#  stmt: *_55 = _57;
+#  ref: *_55;
+#  base_object: *out_21(D) + (sizetype) _140;
+#  Access function 0: {1B, +, 1}_2
+#)
+  access_fn_A: {1B, +, 1}_2
+  access_fn_B: {1B, +, 1}_2
+
+ (subscript 
+  iterations_that_access_an_element_twice_in_A: [0]
+  last_conflict: scev_not_known
+  iterations_that_access_an_element_twice_in_B: [0]
+  last_conflict: scev_not_known
+  (Subscript distance: 0 ))
+  loop nest: (2 )
+  distance_vector: 0 
+  direction_vector:     =
+)
+  FAILED: data dependencies exist across iterations
+void sharpen_rows (const uint8_t * in, uint8_t * out, int w, int h, int r0, int r1)
+{
+  int v;
+  int x;
+  const uint8_t * next;
+  const uint8_t * prev;
+  const uint8_t * cur;
+  int y;
+  int _1;
+  long unsigned int _10;
+  unsigned char _25;
+  sizetype _27;
+  const uint8_t * _28;
+  uint8_t * _29;
+  unsigned char _30;
+  sizetype _32;
+  const uint8_t * _33;
+  unsigned char _34;
+  int _35;
+  int _36;
+  sizetype _37;
+  const uint8_t * _38;
+  unsigned char _39;
+  int _40;
+  int _41;
+  sizetype _42;
+  const uint8_t * _43;
+  unsigned char _44;
+  int _45;
+  int _46;
+  const uint8_t * _47;
+  unsigned char _48;
+  int _49;
+  int _50;
+  const uint8_t * _51;
+  unsigned char _52;
+  int _53;
+  uint8_t * _55;
+  unsigned char _56;
+  unsigned char _57;
+  sizetype _59;
+  int _80;
+  long unsigned int _132;
+  long unsigned int _139;
+  long unsigned int _140;
+  uint8_t * _141;
+  const uint8_t * _142;
+
+  <bb 2> [local count: 118111598]:
+  if (r0_11(D) < r1_13(D))
+    goto <bb 3>; [89.00%]
+  else
+    goto <bb 17>; [11.00%]
+
+  <bb 3> [local count: 105119322]:
+  _132 = (long unsigned int) w_15(D);
+
+  <bb 4> [local count: 955630224]:
+  # y_79 = PHI <y_23(15), r0_11(D)(3)>
+  _139 = (long unsigned int) y_79;
+  _140 = _132 * _139;
+  _141 = out_21(D) + _140;
+  _142 = in_16(D) + _140;
+  if (y_79 == 0)
+    goto <bb 18>; [36.00%]
+  else
+    goto <bb 5>; [64.00%]
+
+  <bb 18> [local count: 344026880]:
+  goto <bb 6>; [100.00%]
+
+  <bb 5> [local count: 611603344]:
+  _1 = h_14(D) + -1;
+  if (y_79 == _1)
+    goto <bb 19>; [34.00%]
+  else
+    goto <bb 7>; [66.00%]
+
+  <bb 19> [local count: 207945139]:
+
+  <bb 6> [local count: 551972020]:
+  memcpy (_141, _142, _132);
+  goto <bb 12>; [100.00%]
+
+  <bb 7> [local count: 762210667]:
+  _25 = *_142;
+  *_141 = _25;
+  _27 = _132 + 18446744073709551615;
+  _28 = _142 + _27;
+  _29 = _141 + _27;
+  _30 = *_28;
+  *_29 = _30;
+  if (w_15(D) > 2)
+    goto <bb 14>; [89.00%]
+  else
+    goto <bb 20>; [11.00%]
+
+  <bb 14> [local count: 678367494]:
+  _80 = w_15(D) + -1;
+
+  <bb 8> [local count: 6166977357]:
+  # x_68 = PHI <x_58(16), 1(14)>
+  _32 = (sizetype) x_68;
+  _33 = _142 + _32;
+  _34 = *_33;
+  _35 = (int) _34;
+  _36 = _35 * 5;
+  _37 = _32 + 18446744073709551615;
+  _38 = _142 + _37;
+  _39 = *_38;
+  _40 = (int) _39;
+  _41 = _36 - _40;
+  _42 = _32 + 1;
+  _43 = _142 + _42;
+  _44 = *_43;
+  _45 = (int) _44;
+  _46 = _41 - _45;
+  _59 = _32 - _132;
+  _47 = _142 + _59;
+  _48 = *_47;
+  _49 = (int) _48;
+  _50 = _46 - _49;
+  _10 = _32 + _132;
+  _51 = _142 + _10;
+  _52 = *_51;
+  _53 = (int) _52;
+  v_54 = _50 - _53;
+  _55 = _141 + _32;
+  if (v_54 >= 0)
+    goto <bb 9>; [59.00%]
+  else
+    goto <bb 21>; [41.00%]
+
+  <bb 21> [local count: 2528460694]:
+  goto <bb 11>; [100.00%]
+
+  <bb 9> [local count: 3638516665]:
+  if (v_54 <= 255)
+    goto <bb 10>; [65.00%]
+  else
+    goto <bb 22>; [35.00%]
+
+  <bb 22> [local count: 1273480838]:
+  goto <bb 11>; [100.00%]
+
+  <bb 10> [local count: 2365035830]:
+  _56 = (unsigned char) v_54;
+
+  <bb 11> [local count: 6166977370]:
+  # _57 = PHI <0(21), 255(22), _56(10)>
+  *_55 = _57;
+  x_58 = x_68 + 1;
+  if (x_58 < _80)
+    goto <bb 16>; [89.00%]
+  else
+    goto <bb 23>; [11.00%]
+
+  <bb 23> [local count: 678367507]:
+  goto <bb 12>; [100.00%]
+
+  <bb 16> [local count: 5488609863]:
+  goto <bb 8>; [100.00%]
+
+  <bb 20> [local count: 83843173]:
+
+  <bb 12> [local count: 955630239]:
+  y_23 = y_79 + 1;
+  if (r1_13(D) > y_23)
+    goto <bb 15>; [89.00%]
+  else
+    goto <bb 24>; [11.00%]
+
+  <bb 24> [local count: 105119326]:
+  goto <bb 13>; [100.00%]
+
+  <bb 15> [local count: 850510913]:
+  goto <bb 4>; [100.00%]
+
+  <bb 17> [local count: 12992276]:
+
+  <bb 13> [local count: 118111600]:
+  return;
+
+}
+
+

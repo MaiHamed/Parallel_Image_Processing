@@ -1,4 +1,3 @@
-"""Run from the repository root after building the GCC targets."""
 import argparse
 import csv
 import os
@@ -90,7 +89,7 @@ if __name__ == "__main__":
     if args.rows or args.combined:
         methods.append("gcc_rows")
     os.environ["OMP_DYNAMIC"] = "FALSE"
-    if os.name != "nt":  # MSYS2 libgomp does not support CPU affinity.
+    if os.name != "nt":
         os.environ.update(OMP_PROC_BIND="close", OMP_PLACES="cores")
     with tempfile.TemporaryDirectory(dir="bin") as directory:
         benchmark(args.cores, methods + args.compare, Path(directory), results)

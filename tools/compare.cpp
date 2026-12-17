@@ -1,4 +1,3 @@
-// Correctness check. Usage: compare <reference.pgm> <test.pgm>   (exit 0 = identical)
 #include "common.hpp"
 int main(int argc, char** argv) {
     if (argc < 3) { std::cerr << "usage: compare ref.pgm test.pgm\n"; return 2; }
